@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgroX SuperApp · Phase 1 原型 v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ════════════════════════════════════════════════════════════════
+   AgroX SuperApp — Phase 1 高保真原型 v2  ·  "Warm Institutional Fintech"
+   设计系统见 ../.impeccable.md  ·  OKLCH 配色 / Poppins+Bricolage / 等宽数字
+   三色 X 母题 / 日出田野渐变 / 编排式入场动画
+   场景:Special Draws & Live · Appointment Booking · Weather & Crop Advisory
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  /* —— 三支柱品牌色 (OKLCH) —— */
+  --red:oklch(.55 .205 26);      --red-deep:oklch(.45 .17 27);   --red-700:oklch(.40 .15 27);
+  --red-soft:oklch(.955 .028 27);--red-100:oklch(.93 .045 27);
+  --green:oklch(.60 .135 150);   --green-deep:oklch(.50 .12 152);--green-soft:oklch(.955 .03 150);
+  --amber:oklch(.72 .15 62);     --amber-deep:oklch(.62 .15 55); --amber-soft:oklch(.96 .045 70);
+  --gold:oklch(.80 .12 85);
+  --blue:oklch(.55 .13 250);
+  /* —— 暖调中性(微偏红 hue~32) —— */
+  --ink:oklch(.245 .013 35);  --sub:oklch(.47 .013 35);  --muted:oklch(.63 .011 38);
+  --line:oklch(.915 .006 40); --line-2:oklch(.955 .005 45);
+  --card:oklch(.995 .0015 60);--bg:oklch(.974 .005 55);  --bg-2:oklch(.95 .008 50);
+  /* —— 间距(4pt) —— */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  /* —— 圆角 —— */
+  --r-sm:12px;--r:16px;--r-lg:22px;--r-xl:28px;
+  /* —— 阴影(染品牌红、多层、克制) —— */
+  --e1:0 1px 2px oklch(.45 .17 27/.07), 0 1px 1px oklch(.45 .17 27/.04);
+  --e2:0 1px 2px oklch(.45 .17 27/.05), 0 6px 16px oklch(.45 .17 27/.07);
+  --e3:0 2px 6px oklch(.45 .17 27/.07), 0 18px 40px oklch(.45 .17 27/.12);
+  /* —— 字号 —— */
+  --t-xs:11px;--t-sm:13px;--t-base:15px;--t-lg:20px;--t-xl:28px;--t-2xl:36px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Poppins',system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 75% -5%, oklch(.42 .09 30), transparent 70%),
+    radial-gradient(700px 600px at 10% 110%, oklch(.40 .05 60), transparent 65%),
+    oklch(.22 .02 35);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;
+  padding:30px 18px;gap:48px;flex-wrap:wrap;
+}
+.display{font-family:'Bricolage Grotesque','Poppins',sans-serif;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ——— 桌面说明 ——— */
+.intro{max-width:280px;color:oklch(.82 .02 60)}
+.intro .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+.intro h1{font-size:23px;margin:0;color:#fff;font-weight:700}
+.intro p{font-size:13px;line-height:1.75;margin:12px 0;color:oklch(.74 .02 60)}
+.intro .chips{margin:16px 0}
+.intro .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:6px 11px;border-radius:999px;
+  margin:0 6px 7px 0;background:oklch(.30 .03 40);border:1px solid oklch(.40 .04 40);color:oklch(.85 .02 60)}
+.intro .chip i{width:7px;height:7px;border-radius:50%}
+.intro .how{margin-top:20px;font-size:12px;line-height:2;color:oklch(.70 .02 60);
+  border-top:1px solid oklch(.35 .03 45);padding-top:16px}
+.intro .how b{color:#fff;font-weight:600}
+
+/* ——— X 母题 ——— */
+.xmark{display:inline-block;flex:none}
+.xmark path{stroke-linecap:round}
+
+/* ——— 手机外壳 ——— */
+.phone{width:394px;height:850px;background:oklch(.16 .01 40);border-radius:54px;padding:13px;flex:none;
+  box-shadow:0 50px 100px oklch(.1 .02 40/.6), inset 0 0 0 2px oklch(.30 .01 40), 0 0 0 1px oklch(.4 .01 40/.5)}
+.screenpane{position:relative;width:100%;height:100%;background:var(--bg);border-radius:42px;overflow:hidden}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:oklch(.14 .01 40);border-radius:18px;z-index:90}
+.statusbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:80;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 28px 7px;font-size:14px;font-weight:600;color:var(--sb,#fff);pointer-events:none;transition:color .35s}
+.statusbar .display{font-size:15px}
+.statusbar .r{display:flex;gap:6px;align-items:center}
+.statusbar svg{width:17px;height:17px}
+
+/* ——— 屏幕切换 + 编排入场 ——— */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);
+  opacity:0;transform:translateX(28px) scale(.99);pointer-events:none;
+  transition:opacity .3s cubic-bezier(.16,1,.3,1), transform .42s cubic-bezier(.16,1,.3,1);z-index:1}
+.screen.active{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.scroll::-webkit-scrollbar{width:0}
+.pad{padding:var(--s4)}
+.pad-b{padding-bottom:var(--s7)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.screen.active .stagger>*{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+.stagger>*:nth-child(1){animation-delay:.03s}
+.stagger>*:nth-child(2){animation-delay:.08s}
+.stagger>*:nth-child(3){animation-delay:.13s}
+.stagger>*:nth-child(4){animation-delay:.18s}
+.stagger>*:nth-child(5){animation-delay:.23s}
+.stagger>*:nth-child(6){animation-delay:.28s}
+.stagger>*:nth-child(7){animation-delay:.33s}
+.stagger>*:nth-child(8){animation-delay:.38s}
+
+/* ——— 顶栏 ——— */
+.appbar{padding:58px var(--s4) var(--s3);display:flex;align-items:center;gap:var(--s3);background:var(--bg);position:relative;z-index:5}
+.appbar .back{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--card);box-shadow:var(--e1);cursor:pointer;flex:none;color:var(--ink);transition:transform .12s}
+.appbar .back:active{transform:scale(.9)}
+.appbar .ttl{font-weight:600;font-size:17px;flex:1}
+.appbar .ttl small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:-1px}
+.appbar .act{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:var(--e1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+
+/* ——— 通用 ——— */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--e2);padding:var(--s4)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:18px;height:18px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:var(--s5) var(--s1) var(--s3)}
+.sec h3{margin:0;font-size:15px;font-weight:600}
+.sec a{font-size:12.5px;color:var(--red);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:2px;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:15px;padding:16px;border-radius:14px;color:#fff;background:var(--red);
+  box-shadow:0 6px 16px oklch(.55 .205 26/.32);transition:transform .12s, box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.99);box-shadow:0 3px 10px oklch(.55 .205 26/.3)}
+.btn.green{background:var(--green-deep);box-shadow:0 6px 16px oklch(.5 .12 152/.3)}
+.btn.amber{background:var(--amber-deep);box-shadow:0 6px 16px oklch(.62 .15 55/.3)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--e1);border:1px solid var(--line)}
+.btn.dark{background:oklch(.26 .015 40);box-shadow:none}
+.fab-row{display:flex;gap:var(--s3)}
+.bottombar{padding:var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent, var(--bg) 30%)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px}
+.pill.green{background:var(--green-soft);color:var(--green-deep)}
+.pill.red{background:var(--red-soft);color:var(--red-deep)}
+.pill.amber{background:var(--amber-soft);color:var(--amber-deep)}
+.pill.gold{background:oklch(.94 .06 88);color:oklch(.5 .1 80)}
+.pill.live{background:var(--red);color:#fff}
+.dot-b{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+/* hero(日出田野) */
+.hero{border-radius:var(--r-lg);padding:var(--s5);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;
+  background:radial-gradient(120% 130% at 80% 140%, oklch(.85 .14 75/.55), transparent 60%)}
+.hero--red::before{background:linear-gradient(155deg, var(--red), var(--red-700))}
+.hero--green::before{background:linear-gradient(155deg, var(--green), var(--green-deep))}
+.hero--amber::before{background:linear-gradient(155deg, var(--amber-deep), oklch(.5 .15 40))}
+.hero .hills{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:-1;opacity:.5}
+.hero h2{font-size:20px;margin:0;font-weight:700}
+.hero p{font-size:12.5px;line-height:1.55;opacity:.92;margin:var(--s2) 0 var(--s4);max-width:230px}
+.hero .cta{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;
+  padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:0 8px 18px oklch(.2 .05 40/.25);transition:transform .12s}
+.hero .cta:active{transform:scale(.96)}
+.hero .cta.red{color:var(--red-deep)} .hero .cta.green{color:var(--green-deep)} .hero .cta.amber{color:var(--amber-deep)}
+
+/* 列表行 */
+.row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0}
+.row + .row{border-top:1px solid var(--line)}
+.row .glyph{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.row .tx{flex:1;min-width:0}
+.row .tx b{font-size:14px;font-weight:600;display:block}
+.row .tx span{font-size:11.5px;color:var(--muted)}
+.row .end{text-align:right;font-weight:600;font-size:14px}
+.money{font-family:'Poppins';font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+.pos{color:var(--green-deep)}
+
+.kv{display:flex;justify-content:space-between;gap:var(--s4);padding:13px 0;font-size:13.5px}
+.kv + .kv{border-top:1px solid var(--line)}
+.kv .k{color:var(--sub)} .kv .v{font-weight:600;text-align:right}
+
+/* 底部导航 */
+.tabbar{flex:none;background:oklch(.995 .0015 60/.9);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:8px 6px calc(10px + env(safe-area-inset-bottom));position:relative;z-index:6}
+.tabbar .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);cursor:pointer;flex:1;font-weight:500}
+.tabbar .tab.on{color:var(--red)}
+.tabbar .tab .ic{width:23px;height:23px}
+.tabbar .fab{width:52px;height:52px;border-radius:18px;color:#fff;display:flex;align-items:center;justify-content:center;
+  margin-top:-24px;box-shadow:0 8px 18px oklch(.55 .205 26/.4);border:3px solid var(--card)}
+
+.muted{color:var(--muted)} .sub{color:var(--sub)}
+
+/* ══════════ 启动器 ══════════ */
+.lhero{position:relative;padding:56px var(--s4) var(--s5);color:#fff;overflow:hidden}
+.lhero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg, var(--red), var(--red-700) 70%)}
+.lhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;z-index:-1;
+  background:radial-gradient(110% 130% at 85% 130%, oklch(.85 .15 78/.6), transparent 62%)}
+.lhero .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s5)}
+.lhero .greet{font-size:12.5px;opacity:.9}
+.lhero .nm{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;margin-top:3px}
+.lhero .wordmark{display:flex;align-items:center;gap:6px;font-weight:800;font-size:19px}
+.lacct{background:oklch(1 0 0/.14);border:1px solid oklch(1 0 0/.18);border-radius:var(--r);padding:var(--s4);
+  display:flex;justify-content:space-between;align-items:flex-end;backdrop-filter:blur(6px)}
+.lacct .lab{font-size:11px;opacity:.85}
+.lacct .bal{font-size:25px;font-weight:700;margin-top:2px}
+.lacct .pts{text-align:right}
+.lacct .pts .v{font-size:16px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.lhills{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:-1;opacity:.4}
+
+.spotlight{margin-top:var(--s6);background:oklch(.2 .02 35);border-radius:var(--r-lg);overflow:hidden;position:relative;color:#fff;cursor:pointer}
+.spotlight .glowbg{position:absolute;inset:0;background:radial-gradient(80% 100% at 20% 0%, oklch(.5 .2 28/.9), transparent 60%);z-index:0}
+.spotlight .in{position:relative;z-index:1;padding:var(--s4) var(--s5)}
+.spotlight .lv{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.spotlight h3{margin:0;font-size:19px;font-weight:700}
+.spotlight p{margin:4px 0 0;font-size:12px;opacity:.8}
+.spotlight .arr{position:absolute;right:var(--s5);top:50%;transform:translateY(-50%);z-index:1}
+
+.svc-list{display:flex;flex-direction:column;gap:var(--s2)}
+.svc-item{display:flex;align-items:center;gap:var(--s3);background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--e1);cursor:pointer;transition:transform .12s, box-shadow .2s}
+.svc-item:active{transform:scale(.985)}
+.svc-item .tile{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.svc-item .tx{flex:1}.svc-item .tx b{font-size:14.5px;font-weight:600;display:block}.svc-item .tx span{font-size:11.5px;color:var(--muted)}
+.soon-row{display:flex;gap:var(--s2);margin-top:var(--s3)}
+.soon{flex:1;background:var(--bg-2);border-radius:14px;padding:12px 6px;text-align:center;opacity:.85}
+.soon .ti{width:36px;height:36px;border-radius:11px;background:var(--card);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;color:var(--muted)}
+.soon span{font-size:10px;color:var(--sub);font-weight:500}
+.note{margin-top:var(--s5);background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:13px 15px;font-size:11px;color:var(--sub);line-height:1.65}
+.note b{color:var(--red-deep)}
+
+/* ══════════ 抽奖/直播 ══════════ */
+.qa{display:flex;justify-content:space-between;gap:var(--s2)}
+.qa .q{flex:1;background:var(--card);border-radius:var(--r);padding:14px 6px;text-align:center;box-shadow:var(--e1);cursor:pointer;transition:transform .12s}
+.qa .q:active{transform:scale(.95)}
+.qa .q .qi{width:40px;height:40px;border-radius:12px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center}
+.qa .q span{font-size:11px;font-weight:500;color:var(--sub)}
+.cd-wrap{display:flex;gap:var(--s2)}
+.cd{flex:1;background:var(--bg-2);border-radius:13px;padding:11px 0;text-align:center}
+.cd b{font-size:23px;font-weight:700;display:block;color:var(--red-deep);line-height:1}
+.cd span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:5px;display:block}
+.poolcard{text-align:center;padding:var(--s5)}
+.poolcard .lab{font-size:12px;color:var(--muted)}
+.poolcard .big{font-size:38px;font-weight:800;color:var(--red-deep);margin:6px 0 var(--s3);line-height:1}
+.tiers{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--s2);margin-top:var(--s4)}
+.tier{border-radius:14px;padding:14px 8px;text-align:center}
+.tier.g{background:linear-gradient(155deg, oklch(.96 .06 80), oklch(.93 .08 78))}
+.tier.s{background:var(--bg-2)} .tier.b{background:var(--bg-2)}
+.tier .tn{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.tier b{font-size:17px;display:block;margin-top:3px}.tier.g b{color:oklch(.5 .1 78)}
+.tier span{font-size:9.5px;color:var(--sub)}
+
+/* 直播(暗色舞台) */
+.stage{height:250px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(170deg, oklch(.24 .03 30), oklch(.15 .02 35))}
+.stage .glow{position:absolute;width:330px;height:330px;border-radius:50%;
+  background:radial-gradient(circle, oklch(.55 .2 28/.55), transparent 62%);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.22);opacity:1}}
+.stage .mk{position:relative;z-index:2;text-align:center;color:#fff}
+.stage .mk .wordmark{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:30px}
+.stage .mk small{display:block;font-size:12px;opacity:.8;margin-top:8px;font-weight:500;letter-spacing:.3px}
+.stage .lv{position:absolute;top:var(--s4);left:var(--s4);z-index:3}
+.stage .vw{position:absolute;top:var(--s4);right:var(--s4);z-index:3;background:oklch(.15 .02 40/.5);color:#fff;
+  font-size:11px;padding:5px 10px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.blink{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.nums{display:flex;gap:7px;justify-content:center}
+.dn{width:42px;height:52px;border-radius:11px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;box-shadow:var(--e1);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.chat{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.chat .ms{flex:1;overflow-y:auto;padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:13px}
+.chat .ms::-webkit-scrollbar{width:0}
+.cm{display:flex;gap:9px;align-items:flex-start;animation:rise .3s ease}
+.cm .av{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.cm .bd b{font-size:12px;font-weight:600}.cm .bd b.off{color:var(--red)}
+.cm .bd p{margin:1px 0 0;font-size:12.5px}
+.chat .inp{display:flex;gap:8px;padding:10px var(--s4) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);align-items:center}
+.chat .inp input{flex:1;border:1px solid var(--line);background:var(--bg-2);border-radius:999px;padding:11px 16px;font-family:inherit;font-size:13px;outline:none;color:var(--ink)}
+.chat .inp input:focus{border-color:var(--red);background:var(--card)}
+.chat .inp .snd{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.winner{display:flex;align-items:center;gap:var(--s3);padding:13px;background:var(--card);border-radius:14px;box-shadow:var(--e1)}
+.winner + .winner{margin-top:var(--s2)}
+.winner .rk{width:36px;height:36px;border-radius:11px;background:var(--red-soft);color:var(--red-deep);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:12px}
+.winner .tx{flex:1}.winner .tx b{font-size:14px;display:block;font-variant-numeric:tabular-nums}.winner .tx span{font-size:11px;color:var(--muted)}
+.winner .pz{color:var(--red-deep);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+
+/* ══════════ 预约 ══════════ */
+.choice{display:flex;align-items:center;gap:var(--s3);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:15px;cursor:pointer;transition:.16s}
+.choice + .choice{margin-top:10px}
+.choice.sel{border-color:var(--green-deep);background:var(--green-soft)}
+.choice .gi{width:46px;height:46px;border-radius:13px;background:var(--green-soft);color:var(--green-deep);display:flex;align-items:center;justify-content:center;flex:none}
+.choice.sel .gi{background:var(--green-deep);color:#fff}
+.choice .tx{flex:1}.choice .tx b{font-size:14.5px;display:block;font-weight:600}.choice .tx span{font-size:11.5px;color:var(--muted)}
+.choice .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative;transition:.16s}
+.choice.sel .ck{border-color:var(--green-deep);background:var(--green-deep)}
+.choice.sel .ck::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.steps{display:flex;align-items:center;gap:6px;margin-bottom:var(--s4)}
+.steps .st{height:4px;border-radius:999px;flex:1;background:var(--line)}
+.steps .st.on{background:var(--green-deep)}
+.cal{background:var(--card);border-radius:var(--r);padding:var(--s4);box-shadow:var(--e2)}
+.cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s3);font-weight:600;font-size:14.5px}
+.cal .mh .nav{display:flex;gap:14px}.cal .mh .nav span{cursor:pointer;color:var(--sub);font-size:18px}
+.cal .dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:11px;cursor:pointer;font-variant-numeric:tabular-nums}
+.cal .day.pad{pointer-events:none}
+.cal .day.sel{background:var(--green-deep);color:#fff;font-weight:700}
+.cal .day.dis{color:oklch(.85 .01 50);pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.slot{padding:12px 0;text-align:center;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums;background:var(--card)}
+.slot.sel{border-color:var(--green-deep);background:var(--green-soft);color:var(--green-deep);font-weight:600}
+.slot.dis{color:oklch(.82 .01 50);background:var(--bg-2);pointer-events:none}
+.success{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s6)}
+.success .circle{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:var(--s5);
+  animation:pop .55s cubic-bezier(.16,1.3,.4,1)}
+@keyframes pop{0%{transform:scale(0);opacity:0}}
+.success .circle .ic{width:46px;height:46px;color:#fff;stroke-width:3}
+.success h2{margin:0 0 8px;font-size:24px;font-weight:700}
+.success p{margin:0;color:var(--sub);font-size:13.5px;max-width:250px;line-height:1.6}
+.refcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin-top:var(--s5);width:100%;text-align:left;box-shadow:var(--e1)}
+
+/* ══════════ 共用组件(conn / tabs / progress) ══════════ */
+.conn{display:flex;align-items:center;gap:var(--s3);background:var(--green-soft);border-radius:var(--r);padding:15px}
+.conn .led{width:11px;height:11px;border-radius:50%;background:var(--green-deep);flex:none;box-shadow:0 0 0 4px oklch(.6 .135 150/.2)}
+.conn b{font-size:13.5px;display:block;color:var(--green-deep)}.conn span{font-size:11px;color:var(--sub)}
+.tabs{display:flex;background:var(--bg-2);border-radius:13px;padding:4px;margin-bottom:var(--s4)}
+.tabs .t{flex:1;text-align:center;padding:9px;font-size:13px;font-weight:600;color:var(--sub);border-radius:10px;cursor:pointer;transition:.15s}
+.tabs .t.on{background:var(--card);color:var(--red);box-shadow:var(--e1)}
+.progress{height:9px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:var(--green-deep);border-radius:999px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+
+/* ══════════ Weather & Crop Advisory ══════════ */
+.wx-now{border-radius:var(--r-lg);padding:var(--s5);color:#fff;position:relative;overflow:hidden;background:linear-gradient(155deg,oklch(.62 .13 240),oklch(.43 .1 248))}
+.wx-now::after{content:"";position:absolute;right:-30px;top:-34px;width:150px;height:150px;border-radius:50%;background:oklch(1 0 0/.1)}
+.wx-now .loc{font-size:12.5px;opacity:.92;display:flex;align-items:center;gap:5px}
+.wx-now .row1{display:flex;justify-content:space-between;align-items:flex-start;margin-top:var(--s2);position:relative;z-index:1}
+.wx-now .temp{font-size:52px;font-weight:800;line-height:1}
+.wx-now .cond{font-size:13px;opacity:.95;margin-top:2px}
+.wx-now .meta{display:flex;gap:var(--s5);margin-top:var(--s4);position:relative;z-index:1}
+.wx-now .meta b{font-size:14px;font-weight:700;display:block}
+.wx-now .meta span{font-size:11px;opacity:.85}
+.hours{display:flex;gap:9px;overflow-x:auto;padding:var(--s3) 0 var(--s1)}
+.hours::-webkit-scrollbar{height:0}
+.hour{flex:none;background:var(--card);border-radius:14px;box-shadow:var(--e1);padding:11px 13px;text-align:center;min-width:56px}
+.hour .h{font-size:10.5px;color:var(--muted)}
+.hour .ic{width:20px;height:20px;margin:6px auto;color:var(--sub)}
+.hour .t{font-size:14px;font-weight:700}
+.adv{display:flex;align-items:flex-start;gap:var(--s3);padding:13px 0}
+.adv+.adv{border-top:1px solid var(--line)}
+.adv .ai{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.adv .tx{flex:1}.adv .tx b{font-size:13.5px;display:block}.adv .tx span{font-size:11.5px;color:var(--muted)}
+.adv .tag{font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px;flex:none;align-self:center;letter-spacing:.4px}
+.cropchips{display:flex;gap:9px;overflow-x:auto;padding-bottom:var(--s2)}
+.cropchips::-webkit-scrollbar{height:0}
+.chip2{flex:none;display:flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.chip2.on{border-color:var(--green-deep);background:var(--green-soft);color:var(--green-deep);font-weight:600}
+/* severity 由左侧彩色图标块承载,不用左色条(impeccable BAN 1) */
+.alert{display:flex;gap:var(--s3);background:var(--card);border-radius:14px;box-shadow:var(--e1);padding:14px}
+.alert+.alert{margin-top:10px}
+.alert .tx b{display:flex;align-items:center;gap:7px}
+.alert.r .tx b::before,.alert.a .tx b::before,.alert.g .tx b::before,.alert.b .tx b::before{
+  content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.alert.r .tx b::before{background:var(--red)}.alert.a .tx b::before{background:var(--amber-deep)}
+.alert.g .tx b::before{background:var(--green-deep)}.alert.b .tx b::before{background:var(--blue)}
+.alert .ai{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.alert .tx{flex:1}.alert .tx b{font-size:13.5px;display:block}.alert .tx p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.5}
+.alert .tx .tm{font-size:10.5px;color:var(--muted);margin-top:5px}
+.daynote{display:flex;align-items:center;gap:var(--s3);background:var(--card);border-radius:13px;box-shadow:var(--e1);padding:13px}
+.daynote+.daynote{margin-top:10px}
+.daynote .dt{width:42px;text-align:center;flex:none}
+.daynote .dt b{font-size:18px;font-weight:700;display:block;color:var(--green-deep)}
+.daynote .dt span{font-size:9px;color:var(--muted);letter-spacing:.5px}
+.daynote .vl{width:1px;height:32px;background:var(--line)}
+.daynote .tx{flex:1}.daynote .tx b{font-size:13.5px;display:block}.daynote .tx span{font-size:11.5px;color:var(--muted)}
+.cal .day.mark{position:relative}
+.cal .day.mark::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--green-deep)}
+.cal .day.sel.mark::after{background:#fff}
+
+/* toast 轻提示 */
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:oklch(.26 .015 40);color:#fff;font-size:12.5px;font-weight:500;padding:11px 18px;border-radius:999px;box-shadow:var(--e3);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1);z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 礼花 */
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(880px) rotate(600deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- 桌面说明 -->
+<div class="intro">
+  <div class="brand">
+    <svg class="xmark" width="30" height="30" viewBox="0 0 32 32">
+      <path d="M7 7 L25 25" stroke="url(#ig)" stroke-width="6"/><path d="M25 7 L7 25" stroke="oklch(.62 .21 27)" stroke-width="6"/>
+      <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.65 .15 150)"/><stop offset="1" stop-color="oklch(.75 .15 65)"/></linearGradient></defs>
+    </svg>
+    <h1>AgroX</h1>
+  </div>
+  <p>Phase 1 三件套 · 可点击高保真原型 v2<br/>设计方向:Warm Institutional Fintech</p>
+  <div class="chips">
+    <span class="chip"><i style="background:oklch(.62 .21 27)"></i>抽奖直播</span>
+    <span class="chip"><i style="background:oklch(.6 .135 150)"></i>预约到店</span>
+    <span class="chip"><i style="background:oklch(.62 .13 240)"></i>天气作物</span>
+  </div>
+  <div class="how">
+    <b>怎么用</b><br/>
+    · 首页点彩色服务卡进入小程序<br/>
+    · 每条流程都能一路点到底<br/>
+    · 左上 ← 返回 · 首页键回桌面<br/>
+    · 试试:直播自动开奖、预约礼花、切换作物看农事
+  </div>
+</div>
+
+<!-- 手机 -->
+<div class="phone">
+  <div class="screenpane">
+    <div class="notch"></div>
+    <div class="statusbar" id="statusbar">
+      <span class="display">9:41</span>
+      <span class="r">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h2v-4H2v4zm4 0h2V9H6v8zm4 0h2V5h-2v12zm4 0h2v-7h-2v7zm4 0h2V7h-2v10z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c3.3 0 6.3 1.3 8.5 3.4l1.5-1.5C19.4 5.2 15.9 3.7 12 3.7S4.6 5.2 2 7.9l1.5 1.5C5.7 7.3 8.7 6 12 6zm0 4c1.9 0 3.6.8 4.9 2l1.5-1.5C16.6 12.9 14.4 12 12 12s-4.6.9-6.4 2.5L7.1 16c1.3-1.2 3-2 4.9-2zm0 4c-.9 0-1.8.4-2.4 1l2.4 2.4 2.4-2.4c-.6-.6-1.5-1-2.4-1z"/></svg>
+        <svg viewBox="0 0 26 24" fill="none"><rect x="1.5" y="6" width="19" height="12" rx="3.5" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="8" width="14" height="8" rx="2" fill="currentColor"/><rect x="22" y="9.5" width="2" height="5" rx="1" fill="currentColor"/></svg>
+      </span>
+    </div>
+
+    <!-- ══════ 启动器 ══════ -->
+    <section class="screen active" id="launcher">
+      <div class="scroll">
+        <div class="lhero">
+          <div class="top">
+            <div>
+              <div class="greet">Selamat pagi 👋</div>
+              <div class="nm">Ahmad Faris <span class="pill gold">Gold</span></div>
+            </div>
+            <div class="wordmark">AGRO
+              <svg class="xmark" width="22" height="22" viewBox="0 0 32 32" style="margin-left:-2px">
+                <path d="M7 7 L25 25" stroke="url(#xg1)" stroke-width="6"/><path d="M25 7 L7 25" stroke="#fff" stroke-width="6"/>
+                <defs><linearGradient id="xg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.8 .15 150)"/><stop offset="1" stop-color="oklch(.85 .15 70)"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="lacct">
+            <div>
+              <div class="lab">Akaun Simpanan · 1001 3345 7231</div>
+              <div class="bal num">RM 18,560.45</div>
+            </div>
+            <div class="pts">
+              <div class="lab">Mata AgroX</div>
+              <div class="v num"><svg class="ic sm" viewBox="0 0 24 24" style="color:oklch(.85 .15 80)"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10l3-2 3 2"/></svg>12,860</div>
+            </div>
+          </div>
+          <svg class="lhills" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V34 Q60 20 120 30 T240 28 T400 22 V60 Z" fill="oklch(.4 .12 35)"/><path d="M0 60 V44 Q80 32 160 40 T400 36 V60 Z" fill="oklch(.35 .1 32)"/></svg>
+        </div>
+
+        <div class="pad stagger" style="padding-top:var(--s4)">
+          <div class="spotlight" onclick="openApp('draw-home')">
+            <div class="glowbg"></div>
+            <div class="in">
+              <div class="lv"><span class="pill live"><span class="blink"></span>LIVE NOW</span></div>
+              <h3 class="display">MegaMillion Draw</h3>
+              <p>RM 5,000,000 prize pool · live draw tonight 6PM</p>
+            </div>
+            <svg class="ic arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          </div>
+
+          <div class="sec"><h3>Perkhidmatan AgroHub</h3><span class="muted" style="font-size:11.5px">Phase 1</span></div>
+          <div class="svc-list">
+            <div class="svc-item" onclick="openApp('draw-home')">
+              <div class="tile" style="background:linear-gradient(145deg,oklch(.6 .2 28),oklch(.48 .17 27))"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6M2 7h20v5H2zM12 22V7M12 7S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 7s1.5-4 4-4a2.5 2.5 0 0 1 0 5"/></svg></div>
+              <div class="tx"><b>Special Draws & Live</b><span>Campaigns · live draw · results</span></div>
+              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            </div>
+            <div class="svc-item" onclick="openApp('appt-home')">
+              <div class="tile" style="background:linear-gradient(145deg,oklch(.6 .135 150),oklch(.48 .12 152))"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4M9 14l2 2 4-4"/></svg></div>
+              <div class="tx"><b>Appointment Booking</b><span>Ar-Rahnu · financing · branch visits</span></div>
+              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            </div>
+            <div class="svc-item" onclick="openApp('wx-home')">
+              <div class="tile" style="background:linear-gradient(145deg,oklch(.62 .13 240),oklch(.45 .1 248))"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></div>
+              <div class="tx"><b>Weather & Crop Advisory</b><span>Forecast · alerts · farm calendar</span></div>
+              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            </div>
+          </div>
+
+          <div class="soon-row">
+            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span>Agrocash</span></div>
+            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><span>Takaful</span></div>
+            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><span>Gold</span></div>
+            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1.2 13h9.6L18 6M9 6V4h6v2M10 10v5M14 10v5"/></svg></div><span>eMarket</span></div>
+          </div>
+
+          <div class="note"><b>原型说明</b> · 基于提案 Section 3A 的可交互演示,底层为「主 App + 小程序」超级 App 架构。彩色服务卡为本次 Phase 1 已做场景,下方为后续 Phase。</div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Utama</div>
+        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Akaun</div>
+        <div class="tab"><div class="fab" style="background:var(--red)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div></div>
+        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>AgroHub</div>
+        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profil</div>
+      </nav>
+    </section>
+
+    <!-- ══════ 1 · Special Draws ══════ -->
+    <section class="screen" id="draw-home">
+      <div class="appbar">
+        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">MegaMillion<small>Special Draws</small></div>
+        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="hero hero--red">
+          <h2 class="display">Join. Watch. Win.</h2>
+          <p>The more you bank, the more chances you get to win big.</p>
+          <div class="cta red" onclick="showScreen('draw-live')"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Watch Live Draw</div>
+          <svg class="hills" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 50 V30 Q70 18 140 26 T400 20 V50Z" fill="oklch(1 0 0/.12)"/></svg>
+        </div>
+
+        <div class="qa" style="margin-top:var(--s4)">
+          <div class="q" onclick="showScreen('draw-results')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><span>Results</span></div>
+          <div class="q" onclick="showScreen('draw-details')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/><path d="M10 7v10"/></svg></div><span>My Entries</span></div>
+          <div class="q" onclick="showScreen('draw-results')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><span>Winners</span></div>
+          <div class="q" onclick="showScreen('draw-details')"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>How to Win</span></div>
+        </div>
+
+        <div class="sec"><h3>Upcoming Draw</h3><a onclick="showScreen('draw-details')">Details ›</a></div>
+        <div class="card" onclick="showScreen('draw-details')" style="cursor:pointer">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s4)">
+            <div><b class="display" style="font-size:16px">MegaMillion Draw</b><div class="muted num" style="font-size:11.5px;margin-top:2px">25 May 2025 · 6:00 PM</div></div>
+            <span class="pill red"><span class="dot-b"></span>Closing soon</span>
+          </div>
+          <div class="cd-wrap" id="cd-home">
+            <div class="cd"><b class="display num">02</b><span>Days</span></div>
+            <div class="cd"><b class="display num">14</b><span>Hrs</span></div>
+            <div class="cd"><b class="display num">25</b><span>Mins</span></div>
+            <div class="cd"><b class="display num">30</b><span>Secs</span></div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>Entries</div>
+        <div class="tab" onclick="showScreen('draw-live')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Live</div>
+        <div class="tab" onclick="showScreen('draw-results')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4"/></svg>Results</div>
+      </nav>
+    </section>
+
+    <!-- 详情 -->
+    <section class="screen" id="draw-details">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('draw-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Campaign Details</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="card poolcard">
+          <div class="lab">Total Prize Pool</div>
+          <div class="big display num">RM 5,000,000</div>
+          <span class="pill red">MegaMillion 2025</span>
+          <div class="tiers">
+            <div class="tier g"><div class="tn">Grand</div><b class="display num">RM 1M</b><span>1 winner</span></div>
+            <div class="tier s"><div class="tn">2nd–5th</div><b class="display num">RM 200K</b><span>4 winners</span></div>
+            <div class="tier b"><div class="tn">Consolation</div><b class="display num">1,000</b><span>RM 500 ea</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:var(--s4)">
+          <div class="kv"><span class="k">Eligible Period</span><span class="v num">1 Apr – 31 May 2025</span></div>
+          <div class="kv"><span class="k">Draw Date</span><span class="v num">25 May 2025 · 6:00 PM</span></div>
+          <div class="kv"><span class="k">Your Entries</span><span class="v" style="color:var(--red-deep)">24 chances</span></div>
+        </div>
+
+        <div class="sec"><h3>How to Participate</h3></div>
+        <div class="card">
+          <div class="row"><div class="glyph" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><div class="tx"><b>Maintain min. balance</b><span>RM 1,000 → 1 entry</span></div></div>
+          <div class="row"><div class="glyph" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM3 11h18"/></svg></div><div class="tx"><b>Every RM 100 spent</b><span>+1 entry — the more you do, the more you win</span></div></div>
+          <div class="row"><div class="glyph" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></div><div class="tx"><b>Watch the live draw</b><span>Winners announced in real time</span></div></div>
+        </div>
+      </div>
+      <div class="bottombar"><button class="btn" onclick="showScreen('draw-live')"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Join Live Draw</button></div>
+    </section>
+
+    <!-- 直播 -->
+    <section class="screen" id="draw-live">
+      <div class="appbar" style="position:absolute;z-index:10;background:linear-gradient(oklch(.15 .02 35/.6),transparent);width:100%;padding-top:54px">
+        <div class="back" style="background:oklch(1 0 0/.18);color:#fff;box-shadow:none" onclick="showScreen('draw-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl" style="color:#fff">MegaMillion Live</div>
+      </div>
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="lv"><span class="pill live"><span class="blink"></span>LIVE</span></div>
+        <div class="vw"><svg class="ic sm" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg><span class="num" id="viewers">12,418</span></div>
+        <div class="mk">
+          <div class="wordmark">AGRO<svg class="xmark" width="30" height="30" viewBox="0 0 32 32"><path d="M7 7 L25 25" stroke="url(#xg2)" stroke-width="6"/><path d="M25 7 L7 25" stroke="#fff" stroke-width="6"/><defs><linearGradient id="xg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.8 .15 150)"/><stop offset="1" stop-color="oklch(.85 .15 70)"/></linearGradient></defs></svg></div>
+          <small>MegaMillion 2025 · Grand Draw</small>
+        </div>
+      </div>
+      <div style="background:var(--bg);padding:var(--s4) var(--s4) var(--s2);text-align:center">
+        <div class="muted" style="font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px">Tonight's winning number</div>
+        <div class="nums" id="draw-nums"><div class="dn">?</div><div class="dn">?</div><div class="dn">?</div><div class="dn">?</div><div class="dn">?</div><div class="dn">?</div></div>
+      </div>
+      <div class="chat">
+        <div class="ms" id="chat-msgs"></div>
+        <div style="padding:0 var(--s4) 8px"><button class="btn dark" onclick="showScreen('draw-results')">View Full Results ›</button></div>
+        <div class="inp">
+          <input id="chat-input" placeholder="Say something…" />
+          <div class="snd" onclick="sendChat()"><svg class="ic sm" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="screen" id="draw-results">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('draw-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Results</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="tabs" id="res-tabs"><div class="t on" onclick="resTab(this,'latest')">Latest</div><div class="t" onclick="resTab(this,'past')">Past Draws</div></div>
+        <div id="res-latest">
+        <div class="hero hero--red" style="text-align:center">
+          <div style="font-size:12px;opacity:.9" class="num">MegaMillion · 25 May 2025</div>
+          <div style="font-size:11px;opacity:.72;margin:var(--s3) 0 8px;text-transform:uppercase;letter-spacing:1px">Grand Prize Number</div>
+          <div class="nums" style="justify-content:center">
+            <div class="dn" style="background:#fff;color:var(--red-deep)">1</div><div class="dn" style="background:#fff;color:var(--red-deep)">2</div><div class="dn" style="background:#fff;color:var(--red-deep)">3</div><div class="dn" style="background:#fff;color:var(--red-deep)">4</div><div class="dn" style="background:#fff;color:var(--red-deep)">5</div><div class="dn" style="background:#fff;color:var(--red-deep)">6</div>
+          </div>
+          <div class="display num" style="font-size:26px;font-weight:800;margin-top:var(--s4)">RM 1,000,000</div>
+          <div style="font-size:11px;opacity:.85">1 Winner · Aishah B.</div>
+        </div>
+
+        <div class="sec"><h3>Top Prizes</h3><a>All ›</a></div>
+        <div class="winner"><div class="rk num">1st</div><div class="tx"><b>234567</b><span>Aishah B. · Selangor</span></div><div class="pz num">RM 200,000</div></div>
+        <div class="winner"><div class="rk num">2nd</div><div class="tx"><b>345678</b><span>Kumar R. · Penang</span></div><div class="pz num">RM 100,000</div></div>
+        <div class="winner"><div class="rk num">3rd</div><div class="tx"><b>456789</b><span>Mei Ling · Johor</span></div><div class="pz num">RM 50,000</div></div>
+
+        <div class="sec"><h3>Consolation</h3></div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+          <div><b class="display" style="font-size:15px">1,000 Winners</b><div class="muted" style="font-size:11.5px">RM 500 each</div></div>
+          <a style="color:var(--red);font-size:12.5px;font-weight:600">View All ›</a>
+        </div>
+        </div><!-- /res-latest -->
+        <div id="res-past" style="display:none">
+          <div class="winner"><div class="rk num">Apr</div><div class="tx"><b>MegaMillion · 25 Apr</b><span>Grand no. 998877</span></div><div class="pz num">RM 1,000,000</div></div>
+          <div class="winner"><div class="rk num">Mar</div><div class="tx"><b>MegaMillion · 25 Mar</b><span>Grand no. 776655</span></div><div class="pz num">RM 1,000,000</div></div>
+          <div class="winner"><div class="rk num">Feb</div><div class="tx"><b>Raya Special · 25 Feb</b><span>Grand no. 554433</span></div><div class="pz num">RM 800,000</div></div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab" onclick="showScreen('draw-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>Entries</div>
+        <div class="tab" onclick="showScreen('draw-live')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Live</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4"/></svg>Results</div>
+      </nav>
+    </section>
+
+    <!-- ══════ 2 · Appointment ══════ -->
+    <section class="screen" id="appt-home">
+      <div class="appbar">
+        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Appointment<small>Assisted Banking</small></div>
+        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="hero hero--green">
+          <h2 class="display">Skip the queue</h2>
+          <p>Book Ar-Rahnu, financing & branch services in advance.</p>
+          <div class="cta green" onclick="showScreen('appt-service')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book Now</div>
+          <svg class="hills" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 50 V30 Q70 18 140 26 T400 20 V50Z" fill="oklch(1 0 0/.12)"/></svg>
+        </div>
+
+        <div class="sec"><h3>Upcoming Appointment</h3><a>All ›</a></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+            <div style="display:flex;gap:var(--s3)">
+              <div class="glyph" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div>
+              <div><b style="font-size:14.5px">Ar-Rahnu Consultation</b><div class="muted" style="font-size:11.5px;margin-top:2px">KL Main Branch</div><div class="sub num" style="font-size:12px;margin-top:7px">📅 20 May 2025 · 10:00 AM</div></div>
+            </div>
+            <span class="pill green"><span class="dot-b"></span>Confirmed</span>
+          </div>
+        </div>
+
+        <div class="qa" style="margin-top:var(--s5)">
+          <div class="q" onclick="showScreen('appt-service')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><span>My Appts</span></div>
+          <div class="q" onclick="showScreen('appt-date')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M3 3v6h6"/></svg></div><span>Reschedule</span></div>
+          <div class="q" onclick="toast('Help centre · coming soon')"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>Help</span></div>
+          <div class="q" onclick="toast('Branch locator · coming soon')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Branches</span></div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('appt-service')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>Book</div>
+        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Branch</div>
+        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </nav>
+    </section>
+
+    <section class="screen" id="appt-service">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('appt-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Select Service</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="steps"><div class="st on"></div><div class="st"></div><div class="st"></div></div>
+        <div style="font-size:12.5px;color:var(--sub);margin-bottom:var(--s4)">Step 1 of 3 · What do you need help with?</div>
+        <div class="choice sel" onclick="selectSvc(this,'Ar-Rahnu Consultation')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><div class="tx"><b>Ar-Rahnu</b><span>Islamic pawn broking consultation</span></div><div class="ck"></div></div>
+        <div class="choice" onclick="selectSvc(this,'Financing Consultation')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/></svg></div><div class="tx"><b>Financing</b><span>Agrocash · microfinance enquiry</span></div><div class="ck"></div></div>
+        <div class="choice" onclick="selectSvc(this,'Account Services')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><div class="tx"><b>Account Services</b><span>Open account · update info</span></div><div class="ck"></div></div>
+        <div class="choice" onclick="selectSvc(this,'Gold Account')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><div class="tx"><b>Gold Account</b><span>Open & consultation</span></div><div class="ck"></div></div>
+      </div>
+      <div class="bottombar"><button class="btn green" onclick="showScreen('appt-date')">Continue ›</button></div>
+    </section>
+
+    <section class="screen" id="appt-date">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('appt-service')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Date & Time</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="steps"><div class="st on"></div><div class="st on"></div><div class="st"></div></div>
+        <div class="cal">
+          <div class="mh"><span class="display" id="cal-label">May 2025</span><div class="nav"><span onclick="apptShift(-1)">‹</span><span onclick="apptShift(1)">›</span></div></div>
+          <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="days" id="cal-days"></div>
+        </div>
+        <div class="card" style="margin-top:var(--s4);display:flex;align-items:center;gap:var(--s3)">
+          <div class="glyph" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div style="flex:1"><b style="font-size:13.5px">KL Main Branch</b><div class="muted" style="font-size:11px">2.3 km · open until 4:30 PM</div></div>
+          <span style="color:var(--green-deep);font-size:12px;font-weight:600">Change</span>
+        </div>
+        <div class="sec"><h3>Time Slot</h3></div>
+        <div class="slots">
+          <div class="slot dis">9:00 AM</div>
+          <div class="slot sel" onclick="selectSlot(this)">10:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">2:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">3:00 PM</div>
+          <div class="slot dis">4:00 PM</div>
+        </div>
+      </div>
+      <div class="bottombar"><button class="btn green" onclick="showScreen('appt-summary')">Continue ›</button></div>
+    </section>
+
+    <section class="screen" id="appt-summary">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('appt-date')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Confirm Details</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="steps"><div class="st on"></div><div class="st on"></div><div class="st on"></div></div>
+        <div class="card">
+          <div class="kv"><span class="k">Service</span><span class="v" id="sum-svc">Ar-Rahnu Consultation</span></div>
+          <div class="kv"><span class="k">Branch</span><span class="v">KL Main Branch</span></div>
+          <div class="kv"><span class="k">Date</span><span class="v num" id="sum-date">20 May 2025 (Tuesday)</span></div>
+          <div class="kv"><span class="k">Time</span><span class="v num" id="sum-time">10:00 AM</span></div>
+        </div>
+        <div class="sec"><h3>Your Details</h3></div>
+        <div class="card">
+          <div class="kv"><span class="k">Name</span><span class="v">Aisyah Jamil Ahmad</span></div>
+          <div class="kv"><span class="k">Phone</span><span class="v num">012-345 6789</span></div>
+          <div class="kv"><span class="k">Email</span><span class="v">aisyah.ahmad@email.com</span></div>
+        </div>
+        <div class="conn" style="margin-top:var(--s4)">
+          <svg class="ic sm" viewBox="0 0 24 24" style="color:var(--green-deep);flex:none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          <span style="font-size:11.5px;color:var(--sub);line-height:1.5">SMS reminder 1 day before · add to your calendar after booking.</span>
+        </div>
+      </div>
+      <div class="bottombar"><button class="btn green" onclick="bookAppt()">Confirm Booking</button></div>
+    </section>
+
+    <section class="screen" id="appt-done">
+      <div class="confetti" id="appt-confetti"></div>
+      <div class="success">
+        <div class="circle" style="background:var(--green-deep);box-shadow:0 12px 30px oklch(.5 .12 152/.4)"><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h2 class="display">Appointment Booked!</h2>
+        <p>Your slot is reserved. See you at the branch.</p>
+        <div class="refcard">
+          <div class="kv"><span class="k">Reference</span><span class="v num">ADK2505201000</span></div>
+          <div class="kv"><span class="k">Service</span><span class="v" id="done-svc">Ar-Rahnu Consultation</span></div>
+          <div class="kv"><span class="k">Branch</span><span class="v">KL Main Branch</span></div>
+          <div class="kv"><span class="k">Date & Time</span><span class="v num" id="done-dt">20 May 2025 · 10:00 AM</span></div>
+        </div>
+      </div>
+      <div class="bottombar"><div class="fab-row">
+        <button class="btn ghost" onclick="goHome()">Done</button>
+        <button class="btn green" onclick="showScreen('appt-home')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Add to Calendar</button>
+      </div></div>
+    </section>
+
+    <!-- ══════ 3 · Weather & Crop Advisory ══════ -->
+    <section class="screen" id="wx-home">
+      <div class="appbar">
+        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Weather & Advisory<small>Agri Intelligence</small></div>
+        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="wx-now">
+          <div class="loc"><svg class="ic sm" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kg. Rambang, Sabah · Today</div>
+          <div class="row1">
+            <div><div class="temp display num">27°</div><div class="cond">Moderate Rain · feels 29°</div></div>
+            <svg class="ic" viewBox="0 0 24 24" style="width:64px;height:64px;stroke-width:1.4"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>
+          </div>
+          <div class="meta">
+            <div><b class="num">82%</b><span>Humidity</span></div>
+            <div><b class="num">12 km/h</b><span>Wind</span></div>
+            <div><b class="num">60%</b><span>Rain</span></div>
+          </div>
+        </div>
+
+        <div class="hours">
+          <div class="hour"><div class="h">Now</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">27°</div></div>
+          <div class="hour"><div class="h">3 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">28°</div></div>
+          <div class="hour"><div class="h">6 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">26°</div></div>
+          <div class="hour"><div class="h">9 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">25°</div></div>
+          <div class="hour"><div class="h">12 AM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">24°</div></div>
+          <div class="hour"><div class="h">3 AM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">24°</div></div>
+        </div>
+
+        <div class="sec"><h3>Today's Advisory</h3></div>
+        <div class="card">
+          <div class="adv"><div class="ai" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 21c0-6 4-12 13-13 0 7-4 12-13 13z"/><path d="M6 21c2-4 5-7 9-9"/></svg></div><div class="tx"><b>Good window to spray</b><span>Dry until ~1 PM · low wind</span></div><span class="tag" style="background:var(--green-soft);color:var(--green-deep)">GO</span></div>
+          <div class="adv"><div class="ai" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div><div class="tx"><b>Hold irrigation today</b><span>60% rain expected this afternoon</span></div><span class="tag" style="background:oklch(.95 .03 250);color:var(--blue)">WAIT</span></div>
+          <div class="adv"><div class="ai" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15"/><path d="m12 12-2 4h3l-2 4"/></svg></div><div class="tx"><b>Thunderstorm after 3 PM</b><span>Avoid field work · secure equipment</span></div><span class="tag" style="background:var(--amber-soft);color:var(--amber-deep)">CAUTION</span></div>
+        </div>
+
+        <div class="qa" style="margin-top:var(--s5)">
+          <div class="q" onclick="showScreen('wx-crop')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg></div><span>Crop Tips</span></div>
+          <div class="q" onclick="showScreen('wx-alerts')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg></div><span>Alerts</span></div>
+          <div class="q" onclick="showScreen('wx-calendar')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><span>Calendar</span></div>
+          <div class="q" onclick="goMarket()"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7M15 8h5v5"/></svg></div><span>Market</span></div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
+        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
+        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+      </nav>
+    </section>
+
+    <section class="screen" id="wx-crop">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Crop Advisory</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="cropchips" id="crop-chips">
+          <div class="chip2 on" onclick="selectCrop(this,'padi')">🌾 Padi</div>
+          <div class="chip2" onclick="selectCrop(this,'jagung')">🌽 Jagung</div>
+          <div class="chip2" onclick="selectCrop(this,'sayur')">🥬 Sayur</div>
+          <div class="chip2" onclick="selectCrop(this,'sawit')">🌴 Sawit</div>
+        </div>
+        <div class="card" style="margin-top:var(--s3)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><b id="crop-name" class="display" style="font-size:16px">Padi (Rice)</b><div class="muted" id="crop-stage" style="font-size:11.5px">Vegetative · Day 45</div></div>
+            <span class="pill green" id="crop-health"><span class="dot-b"></span>Healthy</span>
+          </div>
+          <div class="progress" style="margin-top:var(--s3)"><i id="crop-bar" style="width:55%"></i></div>
+          <div class="muted" style="font-size:10.5px;margin-top:6px">Growth progress · est. harvest 18 Jul</div>
+        </div>
+        <div class="sec"><h3>Today's Tips</h3></div>
+        <div class="card" id="crop-tips"></div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
+        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
+        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+      </nav>
+    </section>
+
+    <section class="screen" id="wx-alerts">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Alerts & Warnings</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="tabs" id="wx-alert-tabs"><div class="t on" onclick="filterAlerts(this,'all')">All</div><div class="t" onclick="filterAlerts(this,'weather')">Weather</div><div class="t" onclick="filterAlerts(this,'market')">Market</div></div>
+        <div class="alert r"><div class="ai" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15"/><path d="m12 12-2 4h3l-2 4"/></svg></div><div class="tx"><b>Heavy Rainfall Warning</b><p>Up to 60 mm expected this evening in your area.</p><div class="tm">Today · 3:00–8:00 PM · MET Malaysia</div></div></div>
+        <div class="alert a"><div class="ai" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M8 9a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0z"/><path d="M8 11H4M16 11h4M8 15l-3 2M16 15l3 2M9 7 7 5M15 7l2-2"/></svg></div><div class="tx"><b>Pest Alert · Brown Planthopper</b><p>Outbreak reported in nearby padi fields. Scout early.</p><div class="tm">17 May · Dept. of Agriculture</div></div></div>
+        <div class="alert g"><div class="ai" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7M15 8h5v5"/></svg></div><div class="tx"><b>Padi price up 4%</b><p>Farmgate price RM 1,450 / tonne this week.</p><div class="tm">16 May · Market Update</div></div></div>
+        <div class="alert b"><div class="ai" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div class="tx"><b>Subsidy applications open</b><p>Baja Madani fertiliser subsidy now accepting applications.</p><div class="tm">15 May · Government</div></div></div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
+        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+      </nav>
+    </section>
+
+    <section class="screen" id="wx-calendar">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Advisory Calendar</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="cal">
+          <div class="mh"><span class="display" id="wx-cal-label">May 2025</span><div class="nav"><span onclick="wxShift(-1)">‹</span><span onclick="wxShift(1)">›</span></div></div>
+          <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="days" id="wx-cal-days"></div>
+        </div>
+        <div class="card" style="margin-top:var(--s4);display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub)"><span class="dot-b" style="color:var(--green-deep)"></span>绿点 = 当天有农事安排 · 点日期查看</div>
+        <div class="sec"><h3 id="wx-day-title">Tasks · 20 May</h3></div>
+        <div id="wx-day-list"></div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
+        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+      </nav>
+    </section>
+
+  </div>
+</div>
+
+<script>
+var darkBars={'draw-live':true};
+function setBar(id){document.getElementById('statusbar').style.setProperty('--sb', darkBars[id]?'#fff':'oklch(.245 .013 35)');}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(id);el.classList.add('active');
+  var sc=el.querySelector('.scroll');if(sc)sc.scrollTop=0;
+  setBar(id);
+  if(id==='draw-live')startLive();
+  if(id==='appt-done')burst('appt-confetti');
+}
+function openApp(id){showScreen(id);}
+function goHome(){stopLive();showScreen('launcher');}
+setBar('launcher');
+var toastT=null;
+function toast(msg){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.querySelector('.screenpane').appendChild(t);}
+  t.textContent=msg;t.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},1800);}
+
+/* 倒计时 */
+var cd={d:2,h:14,m:25,s:30};
+setInterval(function(){
+  cd.s--;if(cd.s<0){cd.s=59;cd.m--;}if(cd.m<0){cd.m=59;cd.h--;}if(cd.h<0){cd.h=23;cd.d--;}if(cd.d<0){cd={d:0,h:0,m:0,s:0};}
+  var box=document.getElementById('cd-home');if(!box)return;var b=box.querySelectorAll('.cd b');
+  b[0].textContent=String(cd.d).padStart(2,'0');b[1].textContent=String(cd.h).padStart(2,'0');
+  b[2].textContent=String(cd.m).padStart(2,'0');b[3].textContent=String(cd.s).padStart(2,'0');
+},1000);
+
+/* 直播弹幕 + 开奖 */
+var chatPool=[
+  ['F','oklch(.72 .15 62)','Farmer_123',0,'Good luck everyone! 🌾'],
+  ['S','oklch(.6 .135 150)','Siti_Hassan',0,'So excited, all the best!'],
+  ['A','oklch(.55 .205 26)','AgroX_Official',1,'Stay tuned — the draw begins shortly 🎉'],
+  ['O','oklch(.55 .13 250)','Omar_88',0,'This is amazing 🤩'],
+  ['R','oklch(.55 .2 320)','Raj_Kumar',0,'Hope I win this time 🤞'],
+  ['N','oklch(.7 .15 50)','Nadia_M',0,'RM 1 million!!! 😱'],
+  ['A','oklch(.55 .205 26)','AgroX_Official',1,'Numbers locked in. Revealing now…']
+];
+var liveTimer=null,liveStep=0;
+function addMsg(m){var w=document.getElementById('chat-msgs');if(!w)return;
+  var d=document.createElement('div');d.className='cm';
+  d.innerHTML='<div class="av" style="background:'+m[1]+'">'+m[0]+'</div><div class="bd"><b class="'+(m[3]?'off':'')+'">'+m[2]+(m[3]?' ✔':'')+'</b><p>'+m[4]+'</p></div>';
+  w.appendChild(d);w.scrollTop=w.scrollHeight;}
+function startLive(){
+  var w=document.getElementById('chat-msgs');if(w)w.innerHTML='';liveStep=0;
+  document.querySelectorAll('#draw-nums .dn').forEach(function(n){n.textContent='?';n.style.background='var(--red)';n.style.color='#fff';n.style.transform='none';});
+  stopLive();
+  liveTimer=setInterval(function(){if(liveStep<chatPool.length){addMsg(chatPool[liveStep]);liveStep++;}else{revealNumbers();stopLive();}},1600);
+  var v=document.getElementById('viewers');window._vt&&clearInterval(window._vt);
+  window._vt=setInterval(function(){if(v)v.textContent=(12400+Math.floor(Math.random()*120)).toLocaleString();},2000);
+}
+function stopLive(){if(liveTimer){clearInterval(liveTimer);liveTimer=null;}}
+function revealNumbers(){var nums=['1','2','3','4','5','6'];
+  document.querySelectorAll('#draw-nums .dn').forEach(function(n,i){setTimeout(function(){
+    n.textContent=nums[i];n.style.background='#fff';n.style.color='var(--red-deep)';n.style.transform='translateY(-6px)';
+    setTimeout(function(){n.style.transform='none';},220);},i*260);});}
+function sendChat(){var i=document.getElementById('chat-input');if(!i||!i.value.trim())return;addMsg(['Y','oklch(.26 .015 40)','You',0,i.value.trim()]);i.value='';}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.activeElement.id==='chat-input')sendChat();});
+
+/* 日历(共用月份引擎) */
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MN3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function buildMonth(boxId,y,m,cfg){
+  var box=document.getElementById(boxId);if(!box)return;box.innerHTML='';
+  var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  for(var i=0;i<first;i++){var e=document.createElement('div');e.className='day pad';box.appendChild(e);}
+  for(var d=1;d<=days;d++){var el=document.createElement('div');el.className='day';el.textContent=d;
+    if(cfg.today&&y===cfg.today.y&&m===cfg.today.m&&d<cfg.today.d)el.classList.add('dis');
+    if(cfg.marks&&cfg.marks[d])el.classList.add('mark');
+    if(cfg.sel===d)el.classList.add('sel');
+    el.onclick=(function(day){return function(){if(this.classList.contains('dis'))return;
+      box.querySelectorAll('.day').forEach(function(x){x.classList.remove('sel');});this.classList.add('sel');cfg.onPick(day);};})(d);
+    box.appendChild(el);}
+}
+var apptSvc='Ar-Rahnu Consultation',apptY=2025,apptM=4,apptDay=20,apptTime='10:00 AM';
+function renderApptCal(){document.getElementById('cal-label').textContent=MN[apptM]+' '+apptY;
+  buildMonth('cal-days',apptY,apptM,{sel:apptDay,today:{y:2025,m:4,d:12},onPick:function(d){apptDay=d;updateApptDate();}});}
+function apptShift(n){apptM+=n;if(apptM<0){apptM=11;apptY--;}if(apptM>11){apptM=0;apptY++;}apptDay=0;renderApptCal();}
+function updateApptDate(){var s=document.getElementById('sum-date');if(s&&apptDay)s.textContent=apptDay+' '+MN[apptM]+' '+apptY+' ('+DN[new Date(apptY,apptM,apptDay).getDay()]+')';}
+function selectSvc(el,name){document.querySelectorAll('#appt-service .choice').forEach(function(x){x.classList.remove('sel');});
+  el.classList.add('sel');apptSvc=name;document.getElementById('sum-svc').textContent=name;document.getElementById('done-svc').textContent=name;}
+function selectSlot(el){document.querySelectorAll('#appt-date .slot').forEach(function(x){x.classList.remove('sel');});
+  el.classList.add('sel');apptTime=el.textContent.trim();document.getElementById('sum-time').textContent=apptTime;}
+function bookAppt(){if(apptDay)document.getElementById('done-dt').textContent=apptDay+' '+MN3[apptM]+' '+apptY+' · '+apptTime;updateApptDate();showScreen('appt-done');}
+renderApptCal();
+
+/* 作物建议 */
+var cropDB={
+  padi:{name:'Padi (Rice)',stage:'Vegetative · Day 45',health:'Healthy',bar:55,tips:[['g','Fertilising','Apply nitrogen top-dressing to boost tillering','leaf'],['b','Irrigation','Maintain 3–5 cm standing water','drop'],['a','Pest Watch','Scout for brown planthopper at tiller base','bug']]},
+  jagung:{name:'Jagung (Corn)',stage:'Flowering · Day 60',health:'Healthy',bar:70,tips:[['g','Fertilising','Side-dress potassium for grain fill','leaf'],['b','Irrigation','High water demand at tasseling','drop'],['a','Pest Watch','Check whorls for fall armyworm','bug']]},
+  sayur:{name:'Sayur (Veg)',stage:'Harvest-ready',health:'Harvest soon',bar:92,tips:[['g','Harvest','Pick in the cool early morning','leaf'],['b','Fertilising','Light foliar feed after each pick','drop'],['a','Pest Watch','Aphids on tender new leaves','bug']]},
+  sawit:{name:'Sawit (Oil Palm)',stage:'Mature · producing',health:'Healthy',bar:60,tips:[['g','Fertilising','Apply magnesium (kieserite)','leaf'],['b','Upkeep','Prune dead fronds, keep circle clean','drop'],['a','Monitor','Inspect bunches for rat damage','bug']]}
+};
+var tipIco={leaf:'<path d="M6 21c0-6 4-12 13-13 0 7-4 12-13 13z"/><path d="M6 21c2-4 5-7 9-9"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',bug:'<path d="M8 9a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0z"/><path d="M8 11H4M16 11h4M8 15l-3 2M16 15l3 2M9 7 7 5M15 7l2-2"/>'};
+function tipCol(c){return c==='g'?['var(--green-soft)','var(--green-deep)']:c==='b'?['oklch(.95 .03 250)','var(--blue)']:['var(--amber-soft)','var(--amber-deep)'];}
+function renderCrop(key){var c=cropDB[key];if(!c)return;
+  document.getElementById('crop-name').textContent=c.name;
+  document.getElementById('crop-stage').textContent=c.stage;
+  document.getElementById('crop-health').innerHTML='<span class="dot-b"></span>'+c.health;
+  document.getElementById('crop-bar').style.width=c.bar+'%';
+  var h='';c.tips.forEach(function(t){var col=tipCol(t[0]);
+    h+='<div class="adv"><div class="ai" style="background:'+col[0]+';color:'+col[1]+'"><svg class="ic sm" viewBox="0 0 24 24">'+(tipIco[t[3]]||'')+'</svg></div><div class="tx"><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>';});
+  document.getElementById('crop-tips').innerHTML=h;}
+function selectCrop(el,key){document.querySelectorAll('#crop-chips .chip2').forEach(function(x){x.classList.remove('on');});el.classList.add('on');renderCrop(key);}
+renderCrop('padi');
+
+/* 农事日历 */
+var farmEv={14:[['Fertilising','Padi · nitrogen top-dressing','g']],18:[['Irrigation','Padi · top up water level','b']],20:[['Spraying','Pesticide · brown planthopper','a'],['Field check','Block C · tillering','g']],25:[['Pre-harvest','Padi · start field drainage','b']]};
+var wxY=2025,wxM=4,wxSel=20;
+function renderWxCal(){document.getElementById('wx-cal-label').textContent=MN[wxM]+' '+wxY;
+  var marks=(wxY===2025&&wxM===4)?farmEv:{};
+  buildMonth('wx-cal-days',wxY,wxM,{sel:wxSel,marks:marks,onPick:function(d){wxSel=d;renderDay(d);}});}
+function wxShift(n){wxM+=n;if(wxM<0){wxM=11;wxY--;}if(wxM>11){wxM=0;wxY++;}wxSel=0;renderWxCal();renderDay(0);}
+function renderDay(d){var t=document.getElementById('wx-day-title'),l=document.getElementById('wx-day-list');if(!t||!l)return;
+  t.textContent='Tasks · '+(d?d+' '+MN3[wxM]:MN[wxM]+' '+wxY);
+  var ev=(wxY===2025&&wxM===4&&d)?farmEv[d]:null;
+  if(!ev){l.innerHTML='<div class="card" style="text-align:center;color:var(--muted);font-size:12.5px;padding:var(--s5)">No field tasks scheduled</div>';return;}
+  var h='';ev.forEach(function(e){var col=e[2]==='g'?'var(--green-deep)':e[2]==='b'?'var(--blue)':'var(--amber-deep)';
+    h+='<div class="daynote"><div class="dt"><b class="num">'+d+'</b><span>'+MN3[wxM].toUpperCase()+'</span></div><div class="vl"></div><div class="tx"><b>'+e[0]+'</b><span>'+e[1]+'</span></div><span class="dot-b" style="color:'+col+';width:9px;height:9px"></span></div>';});
+  l.innerHTML=h;}
+renderWxCal();renderDay(20);
+
+/* 天气预警筛选(All / Weather / Market) */
+function filterAlerts(el,cat){
+  document.querySelectorAll('#wx-alert-tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
+  var map={weather:['r','a'],market:['g','b']};
+  document.querySelectorAll('#wx-alerts .alert').forEach(function(a){
+    var show=cat==='all'||(map[cat]&&(a.classList.contains(map[cat][0])||a.classList.contains(map[cat][1])));
+    a.style.display=show?'':'none';});
+}
+function goMarket(){showScreen('wx-alerts');var t=document.querySelectorAll('#wx-alert-tabs .t')[2];if(t)filterAlerts(t,'market');}
+/* 抽奖结果:Latest / Past Draws */
+function resTab(el,which){
+  document.querySelectorAll('#res-tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
+  var a=document.getElementById('res-latest'),b=document.getElementById('res-past');
+  if(a)a.style.display=which==='latest'?'':'none';if(b)b.style.display=which==='past'?'':'none';
+}
+
+/* 礼花 */
+function burst(id){var box=document.getElementById(id);if(!box)return;box.innerHTML='';
+  var cols=['oklch(.55 .205 26)','oklch(.6 .135 150)','oklch(.72 .15 62)','oklch(.8 .12 85)','oklch(.55 .13 250)'];
+  for(var i=0;i<64;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'%';
+    p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.5)+'s';
+    p.style.animationDelay=(Math.random()*.5)+'s';p.style.transform='rotate('+(Math.random()*360)+'deg)';box.appendChild(p);}
+  setTimeout(function(){box.innerHTML='';},3400);}
+</script>
+</body>
+</html>
