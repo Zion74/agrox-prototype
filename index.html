@@ -3,37 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AgroX SuperApp · Phase 1 原型 v2</title>
+<title>Demo Bank SuperApp · Phase 1 原型 v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* ════════════════════════════════════════════════════════════════
-   AgroX SuperApp — Phase 1 高保真原型 v2  ·  "Warm Institutional Fintech"
-   设计系统见 ../.impeccable.md  ·  OKLCH 配色 / Poppins+Bricolage / 等宽数字
-   三色 X 母题 / 日出田野渐变 / 编排式入场动画
-   场景:Special Draws & Live · Appointment Booking · Weather & Crop Advisory
+   Demo Bank SuperApp — Phase 1 高保真原型 v2  ·  "Warm Institutional Fintech"
+   视觉对齐甲方 UI-mockup  ·  Demo Bank 红 / Poppins / Hugeicons / 等宽数字
+   Demo Bank 字标 / 实色品牌卡 / 编排式入场动画(流程=原型,视觉=mockup)
+   场景:Special Draws & Live · Appointment · Gold Account · Microfinance
    ════════════════════════════════════════════════════════════════ */
 :root{
-  /* —— 三支柱品牌色 (OKLCH) —— */
-  --red:oklch(.55 .205 26);      --red-deep:oklch(.45 .17 27);   --red-700:oklch(.40 .15 27);
-  --red-soft:oklch(.955 .028 27);--red-100:oklch(.93 .045 27);
-  --green:oklch(.60 .135 150);   --green-deep:oklch(.50 .12 152);--green-soft:oklch(.955 .03 150);
-  --amber:oklch(.72 .15 62);     --amber-deep:oklch(.62 .15 55); --amber-soft:oklch(.96 .045 70);
-  --gold:oklch(.80 .12 85);
-  --blue:oklch(.55 .13 250);
-  /* —— 暖调中性(微偏红 hue~32) —— */
-  --ink:oklch(.245 .013 35);  --sub:oklch(.47 .013 35);  --muted:oklch(.63 .011 38);
-  --line:oklch(.915 .006 40); --line-2:oklch(.955 .005 45);
-  --card:oklch(.995 .0015 60);--bg:oklch(.974 .005 55);  --bg-2:oklch(.95 .008 50);
+  /* —— 甲方 Demo Bank 色板(取自 UI-mockup,与 AgroX-miniapp/app.wxss 同一套)—— */
+  --red:#E1232A;       --red-deep:#B81A20;   --red-dark:#B81A20;   --red-700:#9E141A;
+  --red-soft:#FCE9EA;  --red-100:#FBDDDF;    --red-tint:#FDF3F4;
+  --green:#2EA84E;     --green-deep:#1F8F40; --green-soft:#E7F6EC;
+  --amber:#E0A82E;     --amber-deep:#C7891A; --amber-soft:#FBF1DC;
+  --gold:#E0A82E;
+  --blue:#2F6FE0;      --blue-soft:#E8F0FC;
+  /* —— 中性(干净灰阶,贴 mockup)—— */
+  --ink:#1B1C1E;  --sub:#6A6F78;  --muted:#9AA0A8;
+  --line:#EEEFF1; --line-2:#F5F6F7;
+  --card:#FFFFFF; --bg:#FFF7F8;   --bg-2:#F6EEF0;
   /* —— 间距(4pt) —— */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
   /* —— 圆角 —— */
-  --r-sm:12px;--r:16px;--r-lg:22px;--r-xl:28px;
-  /* —— 阴影(染品牌红、多层、克制) —— */
-  --e1:0 1px 2px oklch(.45 .17 27/.07), 0 1px 1px oklch(.45 .17 27/.04);
-  --e2:0 1px 2px oklch(.45 .17 27/.05), 0 6px 16px oklch(.45 .17 27/.07);
-  --e3:0 2px 6px oklch(.45 .17 27/.07), 0 18px 40px oklch(.45 .17 27/.12);
+  --r-sm:12px;--r:16px;--r-lg:20px;--r-xl:26px;
+  /* —— 阴影(中性、克制,贴近 mockup 卡片)—— */
+  --e1:0 1px 2px rgba(20,22,26,.05), 0 1px 1px rgba(20,22,26,.03);
+  --e2:0 1px 2px rgba(20,22,26,.04), 0 8px 20px rgba(20,22,26,.06);
+  --e3:0 2px 8px rgba(20,22,26,.08), 0 20px 44px rgba(20,22,26,.12);
   /* —— 字号 —— */
   --t-xs:11px;--t-sm:13px;--t-base:15px;--t-lg:20px;--t-xl:28px;--t-2xl:36px;
 }
@@ -43,31 +43,35 @@ body{
   font-family:'Poppins',system-ui,-apple-system,"Segoe UI",sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(900px 500px at 75% -5%, oklch(.42 .09 30), transparent 70%),
-    radial-gradient(700px 600px at 10% 110%, oklch(.40 .05 60), transparent 65%),
-    oklch(.22 .02 35);
+    radial-gradient(900px 520px at 80% -8%, var(--red-tint), transparent 60%),
+    radial-gradient(680px 560px at 6% 110%, #EAF6EE, transparent 62%),
+    #EEF0F2;
   display:flex;align-items:center;justify-content:center;min-height:100vh;
   padding:30px 18px;gap:48px;flex-wrap:wrap;
 }
-.display{font-family:'Bricolage Grotesque','Poppins',sans-serif;letter-spacing:-.01em}
+.display{font-family:'Poppins',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
 /* ——— 桌面说明 ——— */
-.intro{max-width:280px;color:oklch(.82 .02 60)}
-.intro .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
-.intro h1{font-size:23px;margin:0;color:#fff;font-weight:700}
-.intro p{font-size:13px;line-height:1.75;margin:12px 0;color:oklch(.74 .02 60)}
+.intro{max-width:280px;color:var(--sub)}
+.intro .brand{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.intro h1{font-size:22px;margin:0;color:var(--ink);font-weight:700}
+.intro p{font-size:13px;line-height:1.75;margin:12px 0;color:var(--sub)}
 .intro .chips{margin:16px 0}
 .intro .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:6px 11px;border-radius:999px;
-  margin:0 6px 7px 0;background:oklch(.30 .03 40);border:1px solid oklch(.40 .04 40);color:oklch(.85 .02 60)}
+  margin:0 6px 7px 0;background:#fff;border:1px solid var(--line);color:var(--sub);box-shadow:var(--e1)}
 .intro .chip i{width:7px;height:7px;border-radius:50%}
-.intro .how{margin-top:20px;font-size:12px;line-height:2;color:oklch(.70 .02 60);
-  border-top:1px solid oklch(.35 .03 45);padding-top:16px}
-.intro .how b{color:#fff;font-weight:600}
+.intro .how{margin-top:20px;font-size:12px;line-height:2;color:var(--sub);
+  border-top:1px solid var(--line);padding-top:16px}
+.intro .how b{color:var(--ink);font-weight:600}
 
-/* ——— X 母题 ——— */
-.xmark{display:inline-block;flex:none}
-.xmark path{stroke-linecap:round}
+/* ——— Demo Bank 标志(红色三角 ▲ + Demo Bank 字标,currentColor 控色)——— */
+.logo{display:inline-flex;align-items:center;gap:8px;line-height:1}
+.logo .lmk{flex:none}
+.logo .wm{display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:13px;
+  letter-spacing:.01em;line-height:.94;padding-left:8px;border-left:2px solid currentColor;color:currentColor}
+.logo.lg .wm{font-size:16px}
+.logo.sm .wm{font-size:11px}
 
 /* ——— 手机外壳 ——— */
 .phone{width:394px;height:850px;background:oklch(.16 .01 40);border-radius:54px;padding:13px;flex:none;
@@ -105,9 +109,101 @@ body{
 .appbar .back{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:var(--card);box-shadow:var(--e1);cursor:pointer;flex:none;color:var(--ink);transition:transform .12s}
 .appbar .back:active{transform:scale(.9)}
-.appbar .ttl{font-weight:600;font-size:17px;flex:1}
+/* mockup:子页标题居中(返回箭头浮在左,标题占满居中) */
+.appbar .ttl{font-weight:600;font-size:17px;position:absolute;left:0;right:0;text-align:center;pointer-events:none}
 .appbar .ttl small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:-1px}
-.appbar .act{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:var(--e1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.appbar .act{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:var(--e1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);margin-left:auto;z-index:1}
+
+/* ——— 小程序首页·品牌头(mockup:Demo Bank + 问候 + 红点铃铛,无返回箭头) ——— */
+.homehead{padding:54px var(--s4) var(--s3);background:var(--bg);position:relative;z-index:5}
+.homehead .hh-top{display:flex;align-items:center;justify-content:space-between}
+.homehead .logo{cursor:pointer}
+.homehead .greet{font-size:13px;color:var(--sub);margin-top:14px}
+.homehead .nm{font-size:20px;font-weight:700;color:var(--ink);line-height:1.15}
+.bell{width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:var(--e1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);position:relative;flex:none}
+.bell .rd{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+
+/* ——— 天气首页·红色 banner 头(mockup 17) ——— */
+.wxhead{padding:50px var(--s4) var(--s5);background:var(--red);color:#fff;position:relative;overflow:hidden;z-index:5}
+.wxhead::after{content:"";position:absolute;right:-30px;top:-26px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.10)}
+.wxhead .wh-top{display:flex;align-items:center;gap:var(--s3);position:relative;z-index:1}
+.wxhead .back{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex:none}
+.wxhead .ttl{font-size:18px;font-weight:700}
+.wxhead .sub{font-size:12px;opacity:.9;margin-top:1px}
+.wxhead .wh-art{position:absolute;right:14px;bottom:-8px;width:88px;height:88px;color:#fff;opacity:.92;z-index:0}
+
+/* ——— Selected Date 读出框(mockup 02) ——— */
+.seldate{background:var(--red-tint);border-radius:var(--r);padding:14px 16px;margin-top:var(--s4)}
+.seldate span{font-size:11px;color:var(--red);display:block;margin-bottom:3px}
+.seldate b{font-size:14.5px;font-weight:600;color:var(--ink)}
+/* ════════ Demo Bank · 新场景共用组件(Gold / Microfinance)════════ */
+.logo .lmk2{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--red)}
+.logo .lmk2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.logo .wm2{font-weight:800;font-size:16px;letter-spacing:.005em;color:currentColor}
+.logo.lg .lmk2{width:34px;height:34px;border-radius:10px}.logo.lg .wm2{font-size:19px}
+.logo.inv .lmk2{background:#fff}.logo.inv .lmk2 svg{stroke:var(--red)}
+/* 多步骤数字指示器 */
+.stepn{display:flex;align-items:flex-start;margin:2px 0 var(--s5)}
+.stepn .sd{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.stepn .sc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--bg-2);color:var(--muted);border:1.5px solid var(--line);transition:.2s}
+.stepn .sd.on .sc,.stepn .sd.done .sc{background:var(--red);color:#fff;border-color:var(--red)}
+.stepn .sl{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+.stepn .sd.on .sl{color:var(--red)}
+.stepn .ln{flex:1;height:2px;background:var(--line);margin-top:14px}
+.stepn .ln.on{background:var(--red)}
+/* 表单字段 */
+.field{margin-bottom:var(--s4)}
+.field label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:6px}
+.field .inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);outline:none}
+.field .inp:focus{border-color:var(--red)}
+.field .selrow{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.field .selrow svg{width:18px;height:18px;color:var(--muted);flex:none}
+/* 支付方式 */
+.paysel{display:flex;align-items:center;gap:var(--s3);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:15px;cursor:pointer;transition:.15s}
+.paysel+.paysel{margin-top:10px}
+.paysel.on{border-color:var(--red);background:var(--red-tint)}
+.paysel .pic{width:46px;height:30px;border-radius:7px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;flex:none;font-size:10px;font-weight:800;color:var(--ink)}
+.paysel .tx{flex:1}.paysel .tx b{font-size:14px;display:block}.paysel .tx span{font-size:11.5px;color:var(--muted)}
+.paysel .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative;transition:.15s}
+.paysel.on .rd{border-color:var(--red);background:var(--red)}
+.paysel.on .rd::after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#fff}
+/* 滑块 */
+.slider{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:var(--bg-2);outline:none;margin:12px 0 6px}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 6px rgba(225,35,42,.45)}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff}
+.ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:var(--s4)}
+.bigval{font-size:22px;font-weight:800;color:var(--ink);margin-top:2px}
+/* Gold 余额卡 */
+.goldbal{border-radius:var(--r-lg);padding:var(--s5);color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#E3B23C,#BE8419)}
+.goldbal::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.goldbal .lab{font-size:12px;opacity:.95;position:relative}
+.goldbal .amt{font-size:30px;font-weight:800;margin-top:3px;position:relative}
+.goldbal .sub2{font-size:13px;opacity:.95;margin-top:1px;position:relative}
+.goldbal .art{position:absolute;right:16px;bottom:-6px;width:84px;height:84px;opacity:.95;z-index:0}
+/* 价格/趋势卡 */
+.pricecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--e1)}
+.pricecard .pr{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.spark{width:104px;height:44px;flex:none}
+.pill.gray{background:var(--bg-2);color:var(--sub)}
+/* 信息条 */
+.infonote{display:flex;gap:9px;align-items:flex-start;background:var(--red-tint);border-radius:12px;padding:12px 14px;font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:var(--s4)}
+.infonote svg{width:17px;height:17px;color:var(--red);flex:none;margin-top:1px}
+/* 列表卡 */
+.listcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--e1)}
+.listcard+.listcard{margin-top:10px}
+.listcard .lc-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3)}
+.listcard .lc-id{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+/* 计算器估值卡 */
+.estcard{background:var(--red-tint);border-radius:var(--r);padding:var(--s5);text-align:center;margin-top:var(--s2)}
+.estcard .el{font-size:12px;color:var(--sub)}
+.estcard .ev{font-size:30px;font-weight:800;color:var(--red);margin:4px 0 2px}
+.estcard .es{font-size:11px;color:var(--muted)}
+/* why 行 */
+.why{display:flex;gap:var(--s3);padding:14px 0}
+.why+.why{border-top:1px solid var(--line)}
+.why .wi{width:42px;height:42px;border-radius:12px;background:var(--red-tint);color:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.why .tx b{font-size:14px;display:block}.why .tx span{font-size:11.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+
 
 /* ——— 通用 ——— */
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--e2);padding:var(--s4)}
@@ -124,6 +220,7 @@ body{
 .btn.amber{background:var(--amber-deep);box-shadow:0 6px 16px oklch(.62 .15 55/.3)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--e1);border:1px solid var(--line)}
 .btn.dark{background:oklch(.26 .015 40);box-shadow:none}
+.btn-textlink{display:block;width:100%;border:none;background:transparent;color:var(--red);font-family:inherit;font-weight:600;font-size:14px;padding:14px;cursor:pointer;margin-top:2px}
 .fab-row{display:flex;gap:var(--s3)}
 .bottombar{padding:var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
   background:linear-gradient(transparent, var(--bg) 30%)}
@@ -135,21 +232,22 @@ body{
 .pill.live{background:var(--red);color:#fff}
 .dot-b{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
 
-/* hero(日出田野) */
+/* hero(实色品牌卡 + 角标插画,贴 mockup) */
 .hero{border-radius:var(--r-lg);padding:var(--s5);color:#fff;position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;
-  background:radial-gradient(120% 130% at 80% 140%, oklch(.85 .14 75/.55), transparent 60%)}
-.hero--red::before{background:linear-gradient(155deg, var(--red), var(--red-700))}
-.hero--green::before{background:linear-gradient(155deg, var(--green), var(--green-deep))}
-.hero--amber::before{background:linear-gradient(155deg, var(--amber-deep), oklch(.5 .15 40))}
-.hero .hills{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:-1;opacity:.5}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
+  background:rgba(255,255,255,.10);z-index:-1}
+.hero--red::before{background:var(--red)}
+.hero--green::before{background:var(--green)}
+.hero--amber::before{background:var(--amber)}
+.hero .hero-art{position:absolute;right:10px;bottom:-8px;width:116px;height:116px;color:#fff;opacity:.88;z-index:0;pointer-events:none}
+.hero h2,.hero p,.hero .cta{position:relative;z-index:1}
 .hero h2{font-size:20px;margin:0;font-weight:700}
-.hero p{font-size:12.5px;line-height:1.55;opacity:.92;margin:var(--s2) 0 var(--s4);max-width:230px}
+.hero p{font-size:12.5px;line-height:1.55;opacity:.94;margin:var(--s2) 0 var(--s4);max-width:205px}
 .hero .cta{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;
-  padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:0 8px 18px oklch(.2 .05 40/.25);transition:transform .12s}
+  padding:11px 17px;border-radius:12px;cursor:pointer;box-shadow:0 8px 18px rgba(20,22,26,.18);transition:transform .12s}
 .hero .cta:active{transform:scale(.96)}
-.hero .cta.red{color:var(--red-deep)} .hero .cta.green{color:var(--green-deep)} .hero .cta.amber{color:var(--amber-deep)}
+.hero .cta.red{color:var(--red)} .hero .cta.green{color:var(--green-deep)} .hero .cta.amber{color:var(--amber-deep)}
 
 /* 列表行 */
 .row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0}
@@ -178,24 +276,23 @@ body{
 .muted{color:var(--muted)} .sub{color:var(--sub)}
 
 /* ══════════ 启动器 ══════════ */
-.lhero{position:relative;padding:56px var(--s4) var(--s5);color:#fff;overflow:hidden}
-.lhero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg, var(--red), var(--red-700) 70%)}
-.lhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;z-index:-1;
-  background:radial-gradient(110% 130% at 85% 130%, oklch(.85 .15 78/.6), transparent 62%)}
+.lhero{position:relative;padding:56px var(--s4) var(--s5);color:#fff;overflow:hidden;border-radius:0 0 var(--r-xl) var(--r-xl)}
+.lhero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--red)}
+.lhero::after{content:"";position:absolute;right:-50px;top:-44px;width:184px;height:184px;border-radius:50%;z-index:-1;
+  background:rgba(255,255,255,.08)}
 .lhero .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s5)}
 .lhero .greet{font-size:12.5px;opacity:.9}
 .lhero .nm{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;margin-top:3px}
 .lhero .wordmark{display:flex;align-items:center;gap:6px;font-weight:800;font-size:19px}
-.lacct{background:oklch(1 0 0/.14);border:1px solid oklch(1 0 0/.18);border-radius:var(--r);padding:var(--s4);
-  display:flex;justify-content:space-between;align-items:flex-end;backdrop-filter:blur(6px)}
-.lacct .lab{font-size:11px;opacity:.85}
+.lacct{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:var(--s4);
+  display:flex;justify-content:space-between;align-items:flex-end}
+.lacct .lab{font-size:11px;opacity:.88}
 .lacct .bal{font-size:25px;font-weight:700;margin-top:2px}
 .lacct .pts{text-align:right}
 .lacct .pts .v{font-size:16px;font-weight:700;display:flex;align-items:center;gap:5px;justify-content:flex-end}
-.lhills{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:-1;opacity:.4}
 
-.spotlight{margin-top:var(--s6);background:oklch(.2 .02 35);border-radius:var(--r-lg);overflow:hidden;position:relative;color:#fff;cursor:pointer}
-.spotlight .glowbg{position:absolute;inset:0;background:radial-gradient(80% 100% at 20% 0%, oklch(.5 .2 28/.9), transparent 60%);z-index:0}
+.spotlight{margin-top:var(--s5);background:var(--red);border-radius:var(--r-lg);overflow:hidden;position:relative;color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(225,35,42,.26)}
+.spotlight .glowbg{position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12);z-index:0}
 .spotlight .in{position:relative;z-index:1;padding:var(--s4) var(--s5)}
 .spotlight .lv{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
 .spotlight h3{margin:0;font-size:19px;font-weight:700}
@@ -215,11 +312,12 @@ body{
 .note b{color:var(--red-deep)}
 
 /* ══════════ 抽奖/直播 ══════════ */
-.qa{display:flex;justify-content:space-between;gap:var(--s2)}
-.qa .q{flex:1;background:var(--card);border-radius:var(--r);padding:14px 6px;text-align:center;box-shadow:var(--e1);cursor:pointer;transition:transform .12s}
+.qa{display:flex;justify-content:space-between;gap:var(--s3)}
+.qa .q{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 6px;text-align:center;box-shadow:none;cursor:pointer;transition:transform .12s}
 .qa .q:active{transform:scale(.95)}
-.qa .q .qi{width:40px;height:40px;border-radius:12px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center}
-.qa .q span{font-size:11px;font-weight:500;color:var(--sub)}
+/* mockup:统一红描边图标 + 极浅粉底圆角块,不再多色 */
+.qa .q .qi{width:42px;height:42px;border-radius:13px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--red-tint);color:var(--red)}
+.qa .q span{font-size:11px;font-weight:600;color:var(--ink)}
 .cd-wrap{display:flex;gap:var(--s2)}
 .cd{flex:1;background:var(--bg-2);border-radius:13px;padding:11px 0;text-align:center}
 .cd b{font-size:23px;font-weight:700;display:block;color:var(--red-deep);line-height:1}
@@ -237,9 +335,9 @@ body{
 
 /* 直播(暗色舞台) */
 .stage{height:250px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:linear-gradient(170deg, oklch(.24 .03 30), oklch(.15 .02 35))}
+  background:linear-gradient(170deg, #2A2D33, #15171B)}
 .stage .glow{position:absolute;width:330px;height:330px;border-radius:50%;
-  background:radial-gradient(circle, oklch(.55 .2 28/.55), transparent 62%);animation:pulse 3.2s ease-in-out infinite}
+  background:radial-gradient(circle, rgba(225,35,42,.5), transparent 62%);animation:pulse 3.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.22);opacity:1}}
 .stage .mk{position:relative;z-index:2;text-align:center;color:#fff}
 .stage .mk .wordmark{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:30px}
@@ -251,7 +349,7 @@ body{
 @keyframes blink{50%{opacity:.25}}
 .nums{display:flex;gap:7px;justify-content:center}
 .dn{width:42px;height:52px;border-radius:11px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;
-  font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;box-shadow:var(--e1);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  font-family:'Poppins';font-weight:800;font-size:24px;box-shadow:var(--e1);transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .chat{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
 .chat .ms{flex:1;overflow-y:auto;padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:13px}
 .chat .ms::-webkit-scrollbar{width:0}
@@ -272,16 +370,16 @@ body{
 /* ══════════ 预约 ══════════ */
 .choice{display:flex;align-items:center;gap:var(--s3);background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:15px;cursor:pointer;transition:.16s}
 .choice + .choice{margin-top:10px}
-.choice.sel{border-color:var(--green-deep);background:var(--green-soft)}
-.choice .gi{width:46px;height:46px;border-radius:13px;background:var(--green-soft);color:var(--green-deep);display:flex;align-items:center;justify-content:center;flex:none}
-.choice.sel .gi{background:var(--green-deep);color:#fff}
+.choice.sel{border-color:var(--red);background:var(--red-tint)}
+.choice .gi{width:46px;height:46px;border-radius:13px;background:var(--red-soft);color:var(--red-deep);display:flex;align-items:center;justify-content:center;flex:none}
+.choice.sel .gi{background:var(--red);color:#fff}
 .choice .tx{flex:1}.choice .tx b{font-size:14.5px;display:block;font-weight:600}.choice .tx span{font-size:11.5px;color:var(--muted)}
 .choice .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;position:relative;transition:.16s}
-.choice.sel .ck{border-color:var(--green-deep);background:var(--green-deep)}
+.choice.sel .ck{border-color:var(--red);background:var(--red)}
 .choice.sel .ck::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .steps{display:flex;align-items:center;gap:6px;margin-bottom:var(--s4)}
 .steps .st{height:4px;border-radius:999px;flex:1;background:var(--line)}
-.steps .st.on{background:var(--green-deep)}
+.steps .st.on{background:var(--red)}
 .cal{background:var(--card);border-radius:var(--r);padding:var(--s4);box-shadow:var(--e2)}
 .cal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s3);font-weight:600;font-size:14.5px}
 .cal .mh .nav{display:flex;gap:14px}.cal .mh .nav span{cursor:pointer;color:var(--sub);font-size:18px}
@@ -289,11 +387,11 @@ body{
 .cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .cal .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:11px;cursor:pointer;font-variant-numeric:tabular-nums}
 .cal .day.pad{pointer-events:none}
-.cal .day.sel{background:var(--green-deep);color:#fff;font-weight:700}
+.cal .day.sel{background:var(--red);color:#fff;font-weight:700}
 .cal .day.dis{color:oklch(.85 .01 50);pointer-events:none}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .slot{padding:12px 0;text-align:center;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums;background:var(--card)}
-.slot.sel{border-color:var(--green-deep);background:var(--green-soft);color:var(--green-deep);font-weight:600}
+.slot.sel{border-color:var(--red);background:var(--red-soft);color:var(--red-deep);font-weight:600}
 .slot.dis{color:oklch(.82 .01 50);background:var(--bg-2);pointer-events:none}
 .success{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s6)}
 .success .circle{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:var(--s5);
@@ -308,58 +406,13 @@ body{
 .conn{display:flex;align-items:center;gap:var(--s3);background:var(--green-soft);border-radius:var(--r);padding:15px}
 .conn .led{width:11px;height:11px;border-radius:50%;background:var(--green-deep);flex:none;box-shadow:0 0 0 4px oklch(.6 .135 150/.2)}
 .conn b{font-size:13.5px;display:block;color:var(--green-deep)}.conn span{font-size:11px;color:var(--sub)}
-.tabs{display:flex;background:var(--bg-2);border-radius:13px;padding:4px;margin-bottom:var(--s4)}
-.tabs .t{flex:1;text-align:center;padding:9px;font-size:13px;font-weight:600;color:var(--sub);border-radius:10px;cursor:pointer;transition:.15s}
-.tabs .t.on{background:var(--card);color:var(--red);box-shadow:var(--e1)}
+/* mockup:下划线式标签页(非灰底胶囊) */
+.tabs{display:flex;background:transparent;border-bottom:1px solid var(--line);padding:0;margin-bottom:var(--s4)}
+.tabs .t{flex:1;text-align:center;padding:12px 4px;font-size:14px;font-weight:600;color:var(--muted);border-radius:0;cursor:pointer;position:relative;transition:.15s}
+.tabs .t.on{background:transparent;color:var(--red);box-shadow:none}
+.tabs .t.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:56%;height:2.5px;background:var(--red);border-radius:3px}
 .progress{height:9px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin:10px 0}
-.progress i{display:block;height:100%;background:var(--green-deep);border-radius:999px;transition:width .8s cubic-bezier(.16,1,.3,1)}
-
-/* ══════════ Weather & Crop Advisory ══════════ */
-.wx-now{border-radius:var(--r-lg);padding:var(--s5);color:#fff;position:relative;overflow:hidden;background:linear-gradient(155deg,oklch(.62 .13 240),oklch(.43 .1 248))}
-.wx-now::after{content:"";position:absolute;right:-30px;top:-34px;width:150px;height:150px;border-radius:50%;background:oklch(1 0 0/.1)}
-.wx-now .loc{font-size:12.5px;opacity:.92;display:flex;align-items:center;gap:5px}
-.wx-now .row1{display:flex;justify-content:space-between;align-items:flex-start;margin-top:var(--s2);position:relative;z-index:1}
-.wx-now .temp{font-size:52px;font-weight:800;line-height:1}
-.wx-now .cond{font-size:13px;opacity:.95;margin-top:2px}
-.wx-now .meta{display:flex;gap:var(--s5);margin-top:var(--s4);position:relative;z-index:1}
-.wx-now .meta b{font-size:14px;font-weight:700;display:block}
-.wx-now .meta span{font-size:11px;opacity:.85}
-.hours{display:flex;gap:9px;overflow-x:auto;padding:var(--s3) 0 var(--s1)}
-.hours::-webkit-scrollbar{height:0}
-.hour{flex:none;background:var(--card);border-radius:14px;box-shadow:var(--e1);padding:11px 13px;text-align:center;min-width:56px}
-.hour .h{font-size:10.5px;color:var(--muted)}
-.hour .ic{width:20px;height:20px;margin:6px auto;color:var(--sub)}
-.hour .t{font-size:14px;font-weight:700}
-.adv{display:flex;align-items:flex-start;gap:var(--s3);padding:13px 0}
-.adv+.adv{border-top:1px solid var(--line)}
-.adv .ai{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
-.adv .tx{flex:1}.adv .tx b{font-size:13.5px;display:block}.adv .tx span{font-size:11.5px;color:var(--muted)}
-.adv .tag{font-size:9px;font-weight:700;padding:4px 8px;border-radius:999px;flex:none;align-self:center;letter-spacing:.4px}
-.cropchips{display:flex;gap:9px;overflow-x:auto;padding-bottom:var(--s2)}
-.cropchips::-webkit-scrollbar{height:0}
-.chip2{flex:none;display:flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
-.chip2.on{border-color:var(--green-deep);background:var(--green-soft);color:var(--green-deep);font-weight:600}
-/* severity 由左侧彩色图标块承载,不用左色条(impeccable BAN 1) */
-.alert{display:flex;gap:var(--s3);background:var(--card);border-radius:14px;box-shadow:var(--e1);padding:14px}
-.alert+.alert{margin-top:10px}
-.alert .tx b{display:flex;align-items:center;gap:7px}
-.alert.r .tx b::before,.alert.a .tx b::before,.alert.g .tx b::before,.alert.b .tx b::before{
-  content:"";width:7px;height:7px;border-radius:50%;flex:none}
-.alert.r .tx b::before{background:var(--red)}.alert.a .tx b::before{background:var(--amber-deep)}
-.alert.g .tx b::before{background:var(--green-deep)}.alert.b .tx b::before{background:var(--blue)}
-.alert .ai{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
-.alert .tx{flex:1}.alert .tx b{font-size:13.5px;display:block}.alert .tx p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.5}
-.alert .tx .tm{font-size:10.5px;color:var(--muted);margin-top:5px}
-.daynote{display:flex;align-items:center;gap:var(--s3);background:var(--card);border-radius:13px;box-shadow:var(--e1);padding:13px}
-.daynote+.daynote{margin-top:10px}
-.daynote .dt{width:42px;text-align:center;flex:none}
-.daynote .dt b{font-size:18px;font-weight:700;display:block;color:var(--green-deep)}
-.daynote .dt span{font-size:9px;color:var(--muted);letter-spacing:.5px}
-.daynote .vl{width:1px;height:32px;background:var(--line)}
-.daynote .tx{flex:1}.daynote .tx b{font-size:13.5px;display:block}.daynote .tx span{font-size:11.5px;color:var(--muted)}
-.cal .day.mark{position:relative}
-.cal .day.mark::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--green-deep)}
-.cal .day.sel.mark::after{background:#fff}
+.progress i{display:block;height:100%;background:var(--red);border-radius:999px;transition:width .8s cubic-bezier(.16,1,.3,1)}
 
 /* toast 轻提示 */
 .toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);background:oklch(.26 .015 40);color:#fff;font-size:12.5px;font-weight:500;padding:11px 18px;border-radius:999px;box-shadow:var(--e3);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1);z-index:50;white-space:nowrap}
@@ -369,6 +422,49 @@ body{
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(880px) rotate(600deg);opacity:0}}
+/* ═══ v3: FinClip 小程序胶囊 (mini-program capsule) + §3.4 Host 首页宫格 ═══ */
+.capsule{position:absolute;top:54px;right:14px;z-index:60;display:none;align-items:center;height:32px;
+  background:rgba(255,255,255,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(20,22,26,.10);border-radius:16px;box-shadow:0 1px 3px rgba(20,22,26,.12)}
+.screenpane.mini .capsule{display:flex}
+.capsule.dark{background:rgba(20,22,26,.34);border-color:rgba(255,255,255,.24)}
+.cap-btn{width:36px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.capsule.dark .cap-btn{color:#fff}
+.cap-btn:active{opacity:.45}
+.cap-btn svg{width:19px;height:19px}
+.cap-div{width:1px;height:15px;background:rgba(20,22,26,.16)}
+.capsule.dark .cap-div{background:rgba(255,255,255,.32)}
+@keyframes miniLaunch{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.screen.mini-launch{animation:miniLaunch .34s cubic-bezier(.16,1,.3,1)}
+
+.lhero .hicons{display:flex;gap:9px}
+.lhero .hicon{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;position:relative;flex:none}
+.lhero .hicon:active{background:rgba(255,255,255,.28)}
+.lhero .hicon .ic{width:19px;height:19px}
+.lhero .hicon .rd{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#fff}
+.hsection{margin:var(--s5) var(--s1) var(--s3);font-size:14px;font-weight:600;color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4) var(--s2)}
+.gtile{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center}
+.gtile .gi{width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.gtile:active .gi{transform:scale(.9)}
+.gtile .gi .ic{width:25px;height:25px}
+.gtile .gl{font-size:11px;color:var(--ink);font-weight:500;line-height:1.2}
+.gtile.soon .gi{background:var(--bg-2);color:var(--muted)}
+.gtile.soon .gl{color:var(--muted)}
+.prow{display:flex;align-items:center;padding:11px 2px;font-size:13px}
+.prow+.prow{border-top:1px solid var(--line)}
+.prow .pr-r{width:40px;color:var(--sub);font-weight:600}
+.prow .pr-n{flex:1;font-weight:700;letter-spacing:.5px}
+.prow .pr-p{color:var(--red);font-weight:600;margin-right:12px}
+.prow .pr-c{color:var(--muted);font-size:11.5px;width:32px;text-align:right}
+.irow{display:flex;gap:var(--s3);padding:14px 0}
+.irow+.irow{border-top:1px solid var(--line)}
+.irow .ii{width:38px;height:38px;border-radius:11px;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.irow .it{flex:1;min-width:0}
+.irow .it .l{font-size:11px;color:var(--muted)}
+.irow .it .v{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
+.irow .it .v small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:3px}
 </style>
 </head>
 <body>
@@ -376,17 +472,14 @@ body{
 <!-- 桌面说明 -->
 <div class="intro">
   <div class="brand">
-    <svg class="xmark" width="30" height="30" viewBox="0 0 32 32">
-      <path d="M7 7 L25 25" stroke="url(#ig)" stroke-width="6"/><path d="M25 7 L7 25" stroke="oklch(.62 .21 27)" stroke-width="6"/>
-      <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.65 .15 150)"/><stop offset="1" stop-color="oklch(.75 .15 65)"/></linearGradient></defs>
-    </svg>
-    <h1>AgroX</h1>
+    <span class="logo lg" style="color:var(--ink)"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
   </div>
-  <p>Phase 1 三件套 · 可点击高保真原型 v2<br/>设计方向:Warm Institutional Fintech</p>
+  <h1 style="margin:0 0 2px">Demo Bank SuperApp</h1>
+  <p>Phase 1 三件套 · 可点击高保真原型 v2<br/>设计方向:对齐 Demo Bank 品牌(实色红 · Poppins · Hugeicons)</p>
   <div class="chips">
-    <span class="chip"><i style="background:oklch(.62 .21 27)"></i>抽奖直播</span>
-    <span class="chip"><i style="background:oklch(.6 .135 150)"></i>预约到店</span>
-    <span class="chip"><i style="background:oklch(.62 .13 240)"></i>天气作物</span>
+    <span class="chip"><i style="background:var(--red)"></i>抽奖直播</span>
+    <span class="chip"><i style="background:var(--green)"></i>预约到店</span>
+    <span class="chip"><i style="background:var(--blue)"></i>天气作物</span>
   </div>
   <div class="how">
     <b>怎么用</b><br/>
@@ -410,33 +503,36 @@ body{
       </span>
     </div>
 
-    <!-- ══════ 启动器 ══════ -->
+    <!-- FinClip 小程序胶囊(mini-program capsule) -->
+    <div class="capsule" id="capsule">
+      <div class="cap-btn" onclick="miniMenu()"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></div>
+      <div class="cap-div"></div>
+      <div class="cap-btn" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+    </div>
+
+    <!-- ══════ 启动器 · Demo Bank Host 首页(§3.4 概念) ══════ -->
     <section class="screen active" id="launcher">
       <div class="scroll">
         <div class="lhero">
-          <div class="top">
-            <div>
-              <div class="greet">Selamat pagi 👋</div>
-              <div class="nm">Ahmad Faris <span class="pill gold">Gold</span></div>
-            </div>
-            <div class="wordmark">AGRO
-              <svg class="xmark" width="22" height="22" viewBox="0 0 32 32" style="margin-left:-2px">
-                <path d="M7 7 L25 25" stroke="url(#xg1)" stroke-width="6"/><path d="M25 7 L7 25" stroke="#fff" stroke-width="6"/>
-                <defs><linearGradient id="xg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.8 .15 150)"/><stop offset="1" stop-color="oklch(.85 .15 70)"/></linearGradient></defs>
-              </svg>
+          <div class="top" style="margin-bottom:var(--s4)">
+            <span class="logo inv" style="color:#fff"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
+            <div class="hicons">
+              <div class="hicon" onclick="toast('Scan to pay · QR')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div>
+              <div class="hicon" onclick="toast('Notifications')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="rd"></span></div>
             </div>
           </div>
+          <div class="greet">Good morning 👋</div>
+          <div class="nm" style="margin-bottom:var(--s5)">Aisyah <span class="pill gold">Gold</span></div>
           <div class="lacct">
             <div>
-              <div class="lab">Akaun Simpanan · 1001 3345 7231</div>
+              <div class="lab">Savings Account · 1001 3345 7231</div>
               <div class="bal num">RM 18,560.45</div>
             </div>
             <div class="pts">
-              <div class="lab">Mata AgroX</div>
+              <div class="lab">Points</div>
               <div class="v num"><svg class="ic sm" viewBox="0 0 24 24" style="color:oklch(.85 .15 80)"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10l3-2 3 2"/></svg>12,860</div>
             </div>
           </div>
-          <svg class="lhills" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V34 Q60 20 120 30 T240 28 T400 22 V60 Z" fill="oklch(.4 .12 35)"/><path d="M0 60 V44 Q80 32 160 40 T400 36 V60 Z" fill="oklch(.35 .1 32)"/></svg>
         </div>
 
         <div class="pad stagger" style="padding-top:var(--s4)">
@@ -450,64 +546,56 @@ body{
             <svg class="ic arr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
           </div>
 
-          <div class="sec"><h3>Perkhidmatan AgroHub</h3><span class="muted" style="font-size:11.5px">Phase 1</span></div>
-          <div class="svc-list">
-            <div class="svc-item" onclick="openApp('draw-home')">
-              <div class="tile" style="background:linear-gradient(145deg,oklch(.6 .2 28),oklch(.48 .17 27))"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6M2 7h20v5H2zM12 22V7M12 7S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 7s1.5-4 4-4a2.5 2.5 0 0 1 0 5"/></svg></div>
-              <div class="tx"><b>Special Draws & Live</b><span>Campaigns · live draw · results</span></div>
-              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-            </div>
-            <div class="svc-item" onclick="openApp('appt-home')">
-              <div class="tile" style="background:linear-gradient(145deg,oklch(.6 .135 150),oklch(.48 .12 152))"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4M9 14l2 2 4-4"/></svg></div>
-              <div class="tx"><b>Appointment Booking</b><span>Ar-Rahnu · financing · branch visits</span></div>
-              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-            </div>
-            <div class="svc-item" onclick="openApp('wx-home')">
-              <div class="tile" style="background:linear-gradient(145deg,oklch(.62 .13 240),oklch(.45 .1 248))"><svg class="ic" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></div>
-              <div class="tx"><b>Weather & Crop Advisory</b><span>Forecast · alerts · farm calendar</span></div>
-              <svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-            </div>
+          <div class="hsection">Banking &amp; Financing</div>
+          <div class="hgrid">
+            <div class="gtile" onclick="openApp('gold-home')"><div class="gi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><div class="gl">Gold Account</div></div>
+            <div class="gtile" onclick="openApp('micro-home')"><div class="gi" style="background:var(--red-soft);color:var(--red)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></div><div class="gl">Financing</div></div>
+            <div class="gtile soon" onclick="toast('Remittance · coming soon')"><div class="gi"><svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/></svg></div><div class="gl">Remittance</div></div>
+            <div class="gtile soon" onclick="toast('Takaful · coming soon')"><div class="gi"><svg class="ic" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><div class="gl">Takaful</div></div>
           </div>
 
-          <div class="soon-row">
-            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><span>Agrocash</span></div>
-            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><span>Takaful</span></div>
-            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><span>Gold</span></div>
-            <div class="soon"><div class="ti"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1.2 13h9.6L18 6M9 6V4h6v2M10 10v5M14 10v5"/></svg></div><span>eMarket</span></div>
+          <div class="hsection">Services &amp; Lifestyle</div>
+          <div class="hgrid">
+            <div class="gtile" onclick="openApp('appt-home')"><div class="gi" style="background:var(--red-soft);color:var(--red)"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><div class="gl">Appointment</div></div>
+            <div class="gtile" onclick="openApp('draw-home')"><div class="gi" style="background:var(--red-soft);color:var(--red)"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 8h20v4H2zM12 21V8M12 8S10.5 4 8 4a2.5 2.5 0 0 0 0 5M12 8s1.5-4 4-4a2.5 2.5 0 0 1 0 5"/></svg></div><div class="gl">Special Draws</div></div>
+            <div class="gtile soon" onclick="toast('Marketplace · coming soon')"><div class="gi"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><div class="gl">Marketplace</div></div>
+            <div class="gtile soon" onclick="toast('Rewards · coming soon')"><div class="gi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div><div class="gl">Rewards</div></div>
           </div>
 
-          <div class="note"><b>原型说明</b> · 基于提案 Section 3A 的可交互演示,底层为「主 App + 小程序」超级 App 架构。彩色服务卡为本次 Phase 1 已做场景,下方为后续 Phase。</div>
+          <div class="note"><b>原型说明</b> · 主 App(Demo Bank)+ 小程序 的超级 App 架构演示。彩色磁贴 = Phase 1 已做小程序,点开即以小程序形态载入(右上角胶囊 ⊙ 返回主页);灰色为后续 Phase。</div>
         </div>
       </div>
       <nav class="tabbar">
-        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Utama</div>
-        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Akaun</div>
-        <div class="tab"><div class="fab" style="background:var(--red)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div></div>
-        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>AgroHub</div>
-        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profil</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="toast('Account · coming soon')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Account</div>
+        <div class="tab" onclick="toast('Scan to pay')"><div class="fab" style="background:var(--red)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></svg></div></div>
+        <div class="tab" onclick="toast('You are on Services')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</div>
+        <div class="tab" onclick="toast('Profile · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
       </nav>
     </section>
 
     <!-- ══════ 1 · Special Draws ══════ -->
     <section class="screen" id="draw-home">
-      <div class="appbar">
-        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">MegaMillion<small>Special Draws</small></div>
-        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <div class="homehead">
+        <div class="hh-top">
+          <span class="logo" style="color:var(--ink)" onclick="goHome()"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
+        </div>
+        <div class="greet">Good morning,</div>
+        <div class="nm">Aisyah 👋</div>
       </div>
       <div class="scroll pad pad-b stagger">
         <div class="hero hero--red">
           <h2 class="display">Join. Watch. Win.</h2>
           <p>The more you bank, the more chances you get to win big.</p>
           <div class="cta red" onclick="showScreen('draw-live')"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Watch Live Draw</div>
-          <svg class="hills" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 50 V30 Q70 18 140 26 T400 20 V50Z" fill="oklch(1 0 0/.12)"/></svg>
+          <svg class="hero-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="27" width="38" height="26" rx="3"/><path d="M9 27h46v8H9z"/><path d="M32 19v34"/><path d="M32 27c-3-1-10-3-10-8a5 5 0 0 1 10 3zM32 27c3-1 10-3 10-8a5 5 0 0 0-10 3z"/></svg>
         </div>
 
         <div class="qa" style="margin-top:var(--s4)">
-          <div class="q" onclick="showScreen('draw-results')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><span>Results</span></div>
-          <div class="q" onclick="showScreen('draw-details')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/><path d="M10 7v10"/></svg></div><span>My Entries</span></div>
-          <div class="q" onclick="showScreen('draw-results')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><span>Winners</span></div>
-          <div class="q" onclick="showScreen('draw-details')"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>How to Win</span></div>
+          <div class="q" onclick="showScreen('draw-results')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><span>Results</span></div>
+          <div class="q" onclick="showScreen('draw-details')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/><path d="M10 7v10"/></svg></div><span>My Entries</span></div>
+          <div class="q" onclick="showScreen('draw-results')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><span>Winners</span></div>
+          <div class="q" onclick="showScreen('draw-details')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>How to Win</span></div>
         </div>
 
         <div class="sec"><h3>Upcoming Draw</h3><a onclick="showScreen('draw-details')">Details ›</a></div>
@@ -526,9 +614,9 @@ body{
       </div>
       <nav class="tabbar">
         <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
-        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>Entries</div>
-        <div class="tab" onclick="showScreen('draw-live')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Live</div>
+        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>My Entries</div>
         <div class="tab" onclick="showScreen('draw-results')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4"/></svg>Results</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
@@ -539,15 +627,16 @@ body{
         <div class="ttl">Campaign Details</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="card poolcard">
-          <div class="lab">Total Prize Pool</div>
-          <div class="big display num">RM 5,000,000</div>
-          <span class="pill red">MegaMillion 2025</span>
-          <div class="tiers">
-            <div class="tier g"><div class="tn">Grand</div><b class="display num">RM 1M</b><span>1 winner</span></div>
-            <div class="tier s"><div class="tn">2nd–5th</div><b class="display num">RM 200K</b><span>4 winners</span></div>
-            <div class="tier b"><div class="tn">Consolation</div><b class="display num">1,000</b><span>RM 500 ea</span></div>
-          </div>
+        <div class="hero hero--red" style="text-align:left">
+          <div style="font-size:12px;opacity:.9;font-weight:600">MegaMillion 2025</div>
+          <div style="font-size:12px;opacity:.85;margin-top:var(--s3)">Total Prize Pool</div>
+          <div class="display num" style="font-size:33px;font-weight:800;margin-top:2px">RM 5,000,000</div>
+          <svg class="hero-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="28" width="38" height="25" rx="2"/><path d="M9 28h46v9H9z"/><path d="M32 20v33"/><path d="M32 28c-4 0-11-1-11-6a5 5 0 0 1 11 3zM32 28c4 0 11-1 11-6a5 5 0 0 0-11 3z"/></svg>
+        </div>
+        <div class="tiers" style="grid-template-columns:repeat(3,1fr);margin-top:var(--s4)">
+          <div class="tier" style="background:var(--red-tint)"><div class="tn">Grand Prize</div><b class="num" style="color:var(--red);font-size:13.5px">RM 1,000,000</b><span>×1 winner</span></div>
+          <div class="tier" style="background:var(--red-tint)"><div class="tn">Cash Prizes</div><b class="num" style="color:var(--red);font-size:13.5px">RM 100,000</b><span>×10 winners</span></div>
+          <div class="tier" style="background:var(--red-tint)"><div class="tn">Consolation</div><b class="num" style="color:var(--red);font-size:13.5px">RM 1,000</b><span>×500 winners</span></div>
         </div>
 
         <div class="card" style="margin-top:var(--s4)">
@@ -577,7 +666,7 @@ body{
         <div class="lv"><span class="pill live"><span class="blink"></span>LIVE</span></div>
         <div class="vw"><svg class="ic sm" viewBox="0 0 24 24" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg><span class="num" id="viewers">12,418</span></div>
         <div class="mk">
-          <div class="wordmark">AGRO<svg class="xmark" width="30" height="30" viewBox="0 0 32 32"><path d="M7 7 L25 25" stroke="url(#xg2)" stroke-width="6"/><path d="M25 7 L7 25" stroke="#fff" stroke-width="6"/><defs><linearGradient id="xg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(.8 .15 150)"/><stop offset="1" stop-color="oklch(.85 .15 70)"/></linearGradient></defs></svg></div>
+          <div class="wordmark"><span class="logo lg" style="color:#fff"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span></div>
           <small>MegaMillion 2025 · Grand Draw</small>
         </div>
       </div>
@@ -604,25 +693,29 @@ body{
       <div class="scroll pad pad-b stagger">
         <div class="tabs" id="res-tabs"><div class="t on" onclick="resTab(this,'latest')">Latest</div><div class="t" onclick="resTab(this,'past')">Past Draws</div></div>
         <div id="res-latest">
-        <div class="hero hero--red" style="text-align:center">
-          <div style="font-size:12px;opacity:.9" class="num">MegaMillion · 25 May 2025</div>
-          <div style="font-size:11px;opacity:.72;margin:var(--s3) 0 8px;text-transform:uppercase;letter-spacing:1px">Grand Prize Number</div>
-          <div class="nums" style="justify-content:center">
-            <div class="dn" style="background:#fff;color:var(--red-deep)">1</div><div class="dn" style="background:#fff;color:var(--red-deep)">2</div><div class="dn" style="background:#fff;color:var(--red-deep)">3</div><div class="dn" style="background:#fff;color:var(--red-deep)">4</div><div class="dn" style="background:#fff;color:var(--red-deep)">5</div><div class="dn" style="background:#fff;color:var(--red-deep)">6</div>
+        <div class="hero hero--red" style="padding:var(--s4) var(--s5)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><b class="display" style="font-size:16px">MegaMillion Draw</b><div class="num" style="font-size:11.5px;opacity:.85;margin-top:2px">25 May 2025 · 6:00 PM</div></div>
+            <svg class="ic" viewBox="0 0 24 24" style="opacity:.9"><path d="M4 4h16v6a8 8 0 0 1-16 0zM8 20h8M12 16v4"/></svg>
           </div>
-          <div class="display num" style="font-size:26px;font-weight:800;margin-top:var(--s4)">RM 1,000,000</div>
-          <div style="font-size:11px;opacity:.85">1 Winner · Aishah B.</div>
+        </div>
+        <div class="card" style="margin-top:var(--s4)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end">
+            <div><div class="muted" style="font-size:11px">Grand Prize</div><div class="display num" style="font-size:30px;font-weight:800;letter-spacing:3px;margin-top:4px">123456</div></div>
+            <div style="text-align:right"><div class="num" style="font-size:16px;font-weight:800;color:var(--red)">RM 1,000,000</div><div class="muted" style="font-size:11px">×1 Winner</div></div>
+          </div>
         </div>
 
-        <div class="sec"><h3>Top Prizes</h3><a>All ›</a></div>
-        <div class="winner"><div class="rk num">1st</div><div class="tx"><b>234567</b><span>Aishah B. · Selangor</span></div><div class="pz num">RM 200,000</div></div>
-        <div class="winner"><div class="rk num">2nd</div><div class="tx"><b>345678</b><span>Kumar R. · Penang</span></div><div class="pz num">RM 100,000</div></div>
-        <div class="winner"><div class="rk num">3rd</div><div class="tx"><b>456789</b><span>Mei Ling · Johor</span></div><div class="pz num">RM 50,000</div></div>
+        <div class="sec"><h3>Top Prizes</h3></div>
+        <div class="card" style="padding:4px var(--s4)">
+          <div class="prow"><span class="pr-r">1st</span><span class="pr-n num">234567</span><span class="pr-p num">RM 100,000</span><span class="pr-c num">×10</span></div>
+          <div class="prow"><span class="pr-r">2nd</span><span class="pr-n num">345678</span><span class="pr-p num">RM 50,000</span><span class="pr-c num">×20</span></div>
+          <div class="prow"><span class="pr-r">3rd</span><span class="pr-n num">456789</span><span class="pr-p num">RM 10,000</span><span class="pr-c num">×50</span></div>
+        </div>
 
-        <div class="sec"><h3>Consolation</h3></div>
+        <div class="sec"><h3>Consolation Prizes</h3><a>View All ›</a></div>
         <div class="card" style="display:flex;justify-content:space-between;align-items:center">
           <div><b class="display" style="font-size:15px">1,000 Winners</b><div class="muted" style="font-size:11.5px">RM 500 each</div></div>
-          <a style="color:var(--red);font-size:12.5px;font-weight:600">View All ›</a>
         </div>
         </div><!-- /res-latest -->
         <div id="res-past" style="display:none">
@@ -633,32 +726,34 @@ body{
       </div>
       <nav class="tabbar">
         <div class="tab" onclick="showScreen('draw-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
-        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>Entries</div>
-        <div class="tab" onclick="showScreen('draw-live')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Live</div>
+        <div class="tab" onclick="showScreen('draw-details')"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v2H3v-2a2 2 0 0 0 0-4z"/></svg>My Entries</div>
         <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM8 21h8M12 17v4"/></svg>Results</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
     <!-- ══════ 2 · Appointment ══════ -->
     <section class="screen" id="appt-home">
-      <div class="appbar">
-        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">Appointment<small>Assisted Banking</small></div>
-        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+      <div class="homehead">
+        <div class="hh-top">
+          <span class="logo" style="color:var(--ink)" onclick="goHome()"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
+        </div>
+        <div class="greet">Good morning,</div>
+        <div class="nm">Aisyah 👋</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="hero hero--green">
+        <div class="hero hero--red">
           <h2 class="display">Skip the queue</h2>
           <p>Book Ar-Rahnu, financing & branch services in advance.</p>
-          <div class="cta green" onclick="showScreen('appt-service')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book Now</div>
-          <svg class="hills" viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 50 V30 Q70 18 140 26 T400 20 V50Z" fill="oklch(1 0 0/.12)"/></svg>
+          <div class="cta red" onclick="showScreen('appt-service')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book Now</div>
+          <svg class="hero-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="16" width="40" height="38" rx="5"/><path d="M12 28h40M24 10v10M40 10v10"/><path d="M22 41l6 6 12-13"/></svg>
         </div>
 
         <div class="sec"><h3>Upcoming Appointment</h3><a>All ›</a></div>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
             <div style="display:flex;gap:var(--s3)">
-              <div class="glyph" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div>
+              <div class="glyph" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div>
               <div><b style="font-size:14.5px">Ar-Rahnu Consultation</b><div class="muted" style="font-size:11.5px;margin-top:2px">KL Main Branch</div><div class="sub num" style="font-size:12px;margin-top:7px">📅 20 May 2025 · 10:00 AM</div></div>
             </div>
             <span class="pill green"><span class="dot-b"></span>Confirmed</span>
@@ -666,17 +761,17 @@ body{
         </div>
 
         <div class="qa" style="margin-top:var(--s5)">
-          <div class="q" onclick="showScreen('appt-service')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><span>My Appts</span></div>
-          <div class="q" onclick="showScreen('appt-date')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M3 3v6h6"/></svg></div><span>Reschedule</span></div>
-          <div class="q" onclick="toast('Help centre · coming soon')"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>Help</span></div>
-          <div class="q" onclick="toast('Branch locator · coming soon')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Branches</span></div>
+          <div class="q" onclick="showScreen('appt-service')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><span>My Appts</span></div>
+          <div class="q" onclick="showScreen('appt-date')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M3 3v6h6"/></svg></div><span>Reschedule</span></div>
+          <div class="q" onclick="toast('Help centre · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13a2.5 2.5 0 1 0-2.5-3"/></svg></div><span>Help</span></div>
+          <div class="q" onclick="toast('Branch locator · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><span>Branches</span></div>
         </div>
       </div>
       <nav class="tabbar">
         <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
         <div class="tab" onclick="showScreen('appt-service')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>Book</div>
-        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Branch</div>
-        <div class="tab"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+        <div class="tab" onclick="toast('Branch locator · coming soon')"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Branches</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
@@ -689,11 +784,11 @@ body{
         <div class="steps"><div class="st on"></div><div class="st"></div><div class="st"></div></div>
         <div style="font-size:12.5px;color:var(--sub);margin-bottom:var(--s4)">Step 1 of 3 · What do you need help with?</div>
         <div class="choice sel" onclick="selectSvc(this,'Ar-Rahnu Consultation')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><div class="tx"><b>Ar-Rahnu</b><span>Islamic pawn broking consultation</span></div><div class="ck"></div></div>
-        <div class="choice" onclick="selectSvc(this,'Financing Consultation')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/></svg></div><div class="tx"><b>Financing</b><span>Agrocash · microfinance enquiry</span></div><div class="ck"></div></div>
+        <div class="choice" onclick="selectSvc(this,'Financing Consultation')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/></svg></div><div class="tx"><b>Financing</b><span>Personal · microfinance enquiry</span></div><div class="ck"></div></div>
         <div class="choice" onclick="selectSvc(this,'Account Services')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><div class="tx"><b>Account Services</b><span>Open account · update info</span></div><div class="ck"></div></div>
         <div class="choice" onclick="selectSvc(this,'Gold Account')"><div class="gi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><div class="tx"><b>Gold Account</b><span>Open & consultation</span></div><div class="ck"></div></div>
       </div>
-      <div class="bottombar"><button class="btn green" onclick="showScreen('appt-date')">Continue ›</button></div>
+      <div class="bottombar"><button class="btn" onclick="showScreen('appt-date')">Continue ›</button></div>
     </section>
 
     <section class="screen" id="appt-date">
@@ -705,13 +800,14 @@ body{
         <div class="steps"><div class="st on"></div><div class="st on"></div><div class="st"></div></div>
         <div class="cal">
           <div class="mh"><span class="display" id="cal-label">May 2025</span><div class="nav"><span onclick="apptShift(-1)">‹</span><span onclick="apptShift(1)">›</span></div></div>
-          <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
           <div class="days" id="cal-days"></div>
         </div>
+        <div class="seldate"><span>Selected Date</span><b id="appt-selout">20 May 2025 (Tuesday)</b></div>
         <div class="card" style="margin-top:var(--s4);display:flex;align-items:center;gap:var(--s3)">
           <div class="glyph" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div style="flex:1"><b style="font-size:13.5px">KL Main Branch</b><div class="muted" style="font-size:11px">2.3 km · open until 4:30 PM</div></div>
-          <span style="color:var(--green-deep);font-size:12px;font-weight:600">Change</span>
+          <span style="color:var(--red);font-size:12px;font-weight:600">Change</span>
         </div>
         <div class="sec"><h3>Time Slot</h3></div>
         <div class="slots">
@@ -723,7 +819,7 @@ body{
           <div class="slot dis">4:00 PM</div>
         </div>
       </div>
-      <div class="bottombar"><button class="btn green" onclick="showScreen('appt-summary')">Continue ›</button></div>
+      <div class="bottombar"><button class="btn" onclick="showScreen('appt-summary')">Continue ›</button></div>
     </section>
 
     <section class="screen" id="appt-summary">
@@ -733,24 +829,20 @@ body{
       </div>
       <div class="scroll pad pad-b stagger">
         <div class="steps"><div class="st on"></div><div class="st on"></div><div class="st on"></div></div>
+        <div style="font-size:12.5px;color:var(--sub);margin:-4px 0 var(--s4)">Please confirm your appointment details</div>
         <div class="card">
-          <div class="kv"><span class="k">Service</span><span class="v" id="sum-svc">Ar-Rahnu Consultation</span></div>
-          <div class="kv"><span class="k">Branch</span><span class="v">KL Main Branch</span></div>
-          <div class="kv"><span class="k">Date</span><span class="v num" id="sum-date">20 May 2025 (Tuesday)</span></div>
-          <div class="kv"><span class="k">Time</span><span class="v num" id="sum-time">10:00 AM</span></div>
-        </div>
-        <div class="sec"><h3>Your Details</h3></div>
-        <div class="card">
-          <div class="kv"><span class="k">Name</span><span class="v">Aisyah Jamil Ahmad</span></div>
-          <div class="kv"><span class="k">Phone</span><span class="v num">012-345 6789</span></div>
-          <div class="kv"><span class="k">Email</span><span class="v">aisyah.ahmad@email.com</span></div>
+          <div class="irow"><div class="ii"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 2 4 6v6c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg></div><div class="it"><div class="l">Service</div><div class="v" id="sum-svc">Ar-Rahnu Consultation</div></div></div>
+          <div class="irow"><div class="ii"><svg class="ic sm" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="it"><div class="l">Branch</div><div class="v">KL Main Branch</div></div></div>
+          <div class="irow"><div class="ii"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><div class="it"><div class="l">Date</div><div class="v num" id="sum-date">20 May 2025 (Tuesday)</div></div></div>
+          <div class="irow"><div class="ii"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="it"><div class="l">Time</div><div class="v num" id="sum-time">10:00 AM</div></div></div>
+          <div class="irow"><div class="ii"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="it"><div class="l">Contact</div><div class="v">Aisyah binti Ahmad<small>012-345 6789 · aisyah.ahmad@email.com</small></div></div></div>
         </div>
         <div class="conn" style="margin-top:var(--s4)">
           <svg class="ic sm" viewBox="0 0 24 24" style="color:var(--green-deep);flex:none"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
           <span style="font-size:11.5px;color:var(--sub);line-height:1.5">SMS reminder 1 day before · add to your calendar after booking.</span>
         </div>
       </div>
-      <div class="bottombar"><button class="btn green" onclick="bookAppt()">Confirm Booking</button></div>
+      <div class="bottombar"><button class="btn" onclick="bookAppt()">Confirm Booking</button></div>
     </section>
 
     <section class="screen" id="appt-done">
@@ -758,143 +850,337 @@ body{
       <div class="success">
         <div class="circle" style="background:var(--green-deep);box-shadow:0 12px 30px oklch(.5 .12 152/.4)"><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
         <h2 class="display">Appointment Booked!</h2>
-        <p>Your slot is reserved. See you at the branch.</p>
+        <p>Your appointment has been successfully booked.</p>
         <div class="refcard">
-          <div class="kv"><span class="k">Reference</span><span class="v num">ADK2505201000</span></div>
+          <div class="kv"><span class="k">Reference No.</span><span class="v num" style="color:var(--green-deep)">ABK2505201000</span></div>
           <div class="kv"><span class="k">Service</span><span class="v" id="done-svc">Ar-Rahnu Consultation</span></div>
           <div class="kv"><span class="k">Branch</span><span class="v">KL Main Branch</span></div>
           <div class="kv"><span class="k">Date & Time</span><span class="v num" id="done-dt">20 May 2025 · 10:00 AM</span></div>
         </div>
       </div>
-      <div class="bottombar"><div class="fab-row">
-        <button class="btn ghost" onclick="goHome()">Done</button>
-        <button class="btn green" onclick="showScreen('appt-home')"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Add to Calendar</button>
-      </div></div>
+      <div class="bottombar">
+        <button class="btn" onclick="goHome()">View My Appointments</button>
+        <button class="btn-textlink" onclick="showScreen('appt-home')">Add to Calendar</button>
+      </div>
     </section>
 
-    <!-- ══════ 3 · Weather & Crop Advisory ══════ -->
-    <section class="screen" id="wx-home">
-      <div class="appbar">
-        <div class="back" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">Weather & Advisory<small>Agri Intelligence</small></div>
-        <div class="act"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div>
+    <!-- ══════ Gold Account Opening ══════ -->
+    <section class="screen" id="gold-home">
+      <div class="homehead">
+        <div class="hh-top">
+          <span class="logo" style="color:var(--ink)" onclick="goHome()"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
+        </div>
+        <div class="greet">Good morning,</div>
+        <div class="nm">Aisyah 👋</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="wx-now">
-          <div class="loc"><svg class="ic sm" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kg. Rambang, Sabah · Today</div>
-          <div class="row1">
-            <div><div class="temp display num">27°</div><div class="cond">Moderate Rain · feels 29°</div></div>
-            <svg class="ic" viewBox="0 0 24 24" style="width:64px;height:64px;stroke-width:1.4"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg>
-          </div>
-          <div class="meta">
-            <div><b class="num">82%</b><span>Humidity</span></div>
-            <div><b class="num">12 km/h</b><span>Wind</span></div>
-            <div><b class="num">60%</b><span>Rain</span></div>
+        <div class="hero hero--red">
+          <h2 class="display">Gold Account</h2>
+          <p>Start your gold savings journey today.</p>
+          <div class="cta red" onclick="goldOpen()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg>Open Gold Account</div>
+          <svg class="hero-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="40" width="20" height="11" rx="2"/><rect x="30" y="40" width="20" height="11" rx="2"/><rect x="19" y="28" width="20" height="11" rx="2"/></svg>
+        </div>
+        <div class="qa" style="margin-top:var(--s4)">
+          <div class="q" onclick="goldOpen()"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg></div><span>Buy Gold</span></div>
+          <div class="q" onclick="showScreen('gold-mygold')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.3"/></svg></div><span>My Gold</span></div>
+          <div class="q" onclick="toast('Price alerts · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><span>Price Alert</span></div>
+          <div class="q" onclick="toast('Gold guide · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM18 17H6"/></svg></div><span>Gold Guide</span></div>
+        </div>
+        <div class="sec"><h3>Live Gold Price</h3><a onclick="toast('Price chart · coming soon')">View Chart ›</a></div>
+        <div class="pricecard">
+          <div class="muted" style="font-size:11px;margin-bottom:8px">Gold Price (24K) · as of 10 May 2025, 10:30 AM</div>
+          <div class="pr">
+            <div><div class="display num" style="font-size:25px;font-weight:800">RM 421.28 <span style="font-size:13px;font-weight:600;color:var(--sub)">/gram</span></div><div class="num" style="color:var(--green-deep);font-size:12.5px;font-weight:600;margin-top:2px">▲ +1.32% (RM 5.48)</div></div>
+            <svg class="spark" viewBox="0 0 104 44" fill="none"><polyline points="2,34 16,30 28,33 40,22 54,26 68,14 82,18 102,6" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
+      </div>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('gold-mygold')"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg>My Gold</div>
+        <div class="tab" onclick="showScreen('gold-mygold')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Activity</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
+      </nav>
+    </section>
 
-        <div class="hours">
-          <div class="hour"><div class="h">Now</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">27°</div></div>
-          <div class="hour"><div class="h">3 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">28°</div></div>
-          <div class="hour"><div class="h">6 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">26°</div></div>
-          <div class="hour"><div class="h">9 PM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">25°</div></div>
-          <div class="hour"><div class="h">12 AM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 14"/><path d="M8 18l-.5 1.5M12 18l-.5 1.5M16 18l-.5 1.5"/></svg><div class="t num">24°</div></div>
-          <div class="hour"><div class="h">3 AM</div><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg><div class="t num">24°</div></div>
+    <section class="screen" id="gold-open">
+      <div class="appbar">
+        <div class="back" onclick="goldBack()"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Open Gold Account</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="stepn" id="gold-steps">
+          <div class="sd on"><div class="sc">1</div><div class="sl">Personal</div></div>
+          <div class="ln"></div>
+          <div class="sd"><div class="sc">2</div><div class="sl">Address</div></div>
+          <div class="ln"></div>
+          <div class="sd"><div class="sc">3</div><div class="sl">Work</div></div>
+          <div class="ln"></div>
+          <div class="sd"><div class="sc">4</div><div class="sl">Review</div></div>
         </div>
+        <div class="gp" data-step="1">
+          <h3 style="margin:0 0 var(--s4);font-size:16px">Personal Information</h3>
+          <div class="field"><label>Full Name (as per MyKad)</label><input class="inp" value="Aisyah binti Ahmad"></div>
+          <div class="field"><label>MyKad Number</label><input class="inp num" value="890101-14-1234"></div>
+          <div class="field"><label>Date of Birth</label><div class="inp selrow">01 Jan 1989 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div></div>
+          <div class="field"><label>Nationality</label><div class="inp selrow">Malaysian <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></div></div>
+          <div class="field"><label>Mobile Number</label><input class="inp num" value="012-345 6789"></div>
+          <div class="field"><label>Email Address</label><input class="inp" value="aisyah.ahmad@email.com"></div>
+        </div>
+        <div class="gp" data-step="2" style="display:none">
+          <h3 style="margin:0 0 var(--s4);font-size:16px">Residential Address</h3>
+          <div class="field"><label>Address Line 1</label><input class="inp" value="No. 12, Jalan Mawar 3"></div>
+          <div class="field"><label>Address Line 2</label><input class="inp" value="Taman Seri Indah"></div>
+          <div class="field"><label>Postcode</label><input class="inp num" value="43000"></div>
+          <div class="field"><label>City</label><input class="inp" value="Kajang"></div>
+          <div class="field"><label>State</label><div class="inp selrow">Selangor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></div></div>
+        </div>
+        <div class="gp" data-step="3" style="display:none">
+          <h3 style="margin:0 0 var(--s4);font-size:16px">Employment Details</h3>
+          <div class="field"><label>Employment Status</label><div class="inp selrow">Self-Employed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></div></div>
+          <div class="field"><label>Occupation</label><input class="inp" value="Retail Business Owner"></div>
+          <div class="field"><label>Monthly Income (RM)</label><input class="inp num" value="6,000"></div>
+          <div class="field"><label>Source of Funds</label><div class="inp selrow">Business Income <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></div></div>
+          <div class="field"><label>Initial Purchase Amount (RM)</label><input class="inp num" value="500"></div>
+        </div>
+        <div class="gp" data-step="4" style="display:none">
+          <h3 style="margin:0 0 var(--s4);font-size:16px">Review &amp; Confirm</h3>
+          <div class="card">
+            <div class="kv"><span class="k">Name</span><span class="v">Aisyah binti Ahmad</span></div>
+            <div class="kv"><span class="k">MyKad</span><span class="v num">890101-14-1234</span></div>
+            <div class="kv"><span class="k">Address</span><span class="v">Kajang, Selangor</span></div>
+            <div class="kv"><span class="k">Employment</span><span class="v">Self-Employed</span></div>
+            <div class="kv"><span class="k">Account Type</span><span class="v">Gold Investment</span></div>
+            <div class="kv"><span class="k">Initial Purchase</span><span class="v num">RM 500.00</span></div>
+          </div>
+          <div class="infonote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>By continuing you agree to the Gold Account terms &amp; Product Disclosure Sheet.</div>
+        </div>
+      </div>
+      <div class="bottombar"><button class="btn" id="gold-next" onclick="goldStep()">Next</button></div>
+    </section>
 
-        <div class="sec"><h3>Today's Advisory</h3></div>
+    <section class="screen" id="gold-pay">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('gold-open')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Payment</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="sec"><h3>Payment Summary</h3></div>
         <div class="card">
-          <div class="adv"><div class="ai" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 21c0-6 4-12 13-13 0 7-4 12-13 13z"/><path d="M6 21c2-4 5-7 9-9"/></svg></div><div class="tx"><b>Good window to spray</b><span>Dry until ~1 PM · low wind</span></div><span class="tag" style="background:var(--green-soft);color:var(--green-deep)">GO</span></div>
-          <div class="adv"><div class="ai" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div><div class="tx"><b>Hold irrigation today</b><span>60% rain expected this afternoon</span></div><span class="tag" style="background:oklch(.95 .03 250);color:var(--blue)">WAIT</span></div>
-          <div class="adv"><div class="ai" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15"/><path d="m12 12-2 4h3l-2 4"/></svg></div><div class="tx"><b>Thunderstorm after 3 PM</b><span>Avoid field work · secure equipment</span></div><span class="tag" style="background:var(--amber-soft);color:var(--amber-deep)">CAUTION</span></div>
+          <div class="kv"><span class="k">Initial Purchase Amount</span><span class="v num">RM 500.00</span></div>
+          <div class="kv"><span class="k">Processing Fee</span><span class="v num">RM 0.00</span></div>
+          <div class="kv"><span class="k">Total Amount</span><span class="v num" style="color:var(--red);font-size:16px">RM 500.00</span></div>
         </div>
-
-        <div class="qa" style="margin-top:var(--s5)">
-          <div class="q" onclick="showScreen('wx-crop')"><div class="qi" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg></div><span>Crop Tips</span></div>
-          <div class="q" onclick="showScreen('wx-alerts')"><div class="qi" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg></div><span>Alerts</span></div>
-          <div class="q" onclick="showScreen('wx-calendar')"><div class="qi" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><span>Calendar</span></div>
-          <div class="q" onclick="goMarket()"><div class="qi" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7M15 8h5v5"/></svg></div><span>Market</span></div>
-        </div>
+        <div class="sec"><h3>Select Payment Method</h3></div>
+        <div class="paysel on" onclick="selectPay(this)"><div class="pic" style="color:var(--blue)">FPX</div><div class="tx"><b>FPX</b><span>Online Banking</span></div><div class="rd"></div></div>
+        <div class="paysel" onclick="selectPay(this)"><div class="pic" style="color:var(--red)">DN</div><div class="tx"><b>DuitNow</b><span>Pay with DuitNow</span></div><div class="rd"></div></div>
+        <div class="paysel" onclick="selectPay(this)"><div class="pic">CARD</div><div class="tx"><b>Credit / Debit Card</b><span>Visa · Mastercard</span></div><div class="rd"></div></div>
       </div>
-      <nav class="tabbar">
-        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
-        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
-        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
-        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
-      </nav>
+      <div class="bottombar">
+        <button class="btn" onclick="showScreen('gold-success')">Pay RM 500.00</button>
+        <div style="text-align:center;font-size:11px;margin-top:9px;color:var(--muted)">🔒 Secure Payment via PayNet</div>
+      </div>
     </section>
 
-    <section class="screen" id="wx-crop">
+    <section class="screen" id="gold-success">
+      <div class="confetti" id="gold-confetti"></div>
+      <div class="success">
+        <div class="circle" style="background:var(--green-deep);box-shadow:0 12px 30px oklch(.5 .12 152/.4)"><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h2 class="display" style="color:var(--green-deep)">Congratulations!</h2>
+        <p>Your Gold Account has been successfully opened.</p>
+        <div class="refcard">
+          <div class="kv"><span class="k">Gold Account Number</span><span class="v num" style="color:var(--green-deep)">GA250510000123</span></div>
+          <div class="kv"><span class="k">Account Type</span><span class="v">Gold Investment Account</span></div>
+          <div class="kv"><span class="k">Initial Purchase</span><span class="v num">RM 500.00</span></div>
+          <div class="kv"><span class="k">Gold Weight</span><span class="v num">1.1878 gram (approx.)</span></div>
+        </div>
+      </div>
+      <div class="bottombar">
+        <button class="btn" onclick="showScreen('gold-mygold')">View My Gold</button>
+        <button class="btn-textlink" onclick="goHome()">Go to Dashboard</button>
+      </div>
+    </section>
+
+    <section class="screen" id="gold-mygold">
       <div class="appbar">
-        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">Crop Advisory</div>
+        <div class="back" onclick="showScreen('gold-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">My Gold</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="cropchips" id="crop-chips">
-          <div class="chip2 on" onclick="selectCrop(this,'padi')">🌾 Padi</div>
-          <div class="chip2" onclick="selectCrop(this,'jagung')">🌽 Jagung</div>
-          <div class="chip2" onclick="selectCrop(this,'sayur')">🥬 Sayur</div>
-          <div class="chip2" onclick="selectCrop(this,'sawit')">🌴 Sawit</div>
+        <div class="goldbal">
+          <div class="lab">Total Gold Balance</div>
+          <div class="amt num">1.1878 gram</div>
+          <div class="sub2 num">≈ RM 500.32</div>
+          <svg class="art" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"><rect x="8" y="40" width="20" height="11" rx="2"/><rect x="30" y="40" width="20" height="11" rx="2"/><rect x="19" y="28" width="20" height="11" rx="2"/></svg>
         </div>
-        <div class="card" style="margin-top:var(--s3)">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div><b id="crop-name" class="display" style="font-size:16px">Padi (Rice)</b><div class="muted" id="crop-stage" style="font-size:11.5px">Vegetative · Day 45</div></div>
-            <span class="pill green" id="crop-health"><span class="dot-b"></span>Healthy</span>
+        <div class="pricecard" style="margin-top:var(--s4)">
+          <div class="muted" style="font-size:11px;margin-bottom:8px">Current Gold Price (24K)</div>
+          <div class="pr">
+            <div><div class="display num" style="font-size:24px;font-weight:800">RM 421.28 <span style="font-size:12px;font-weight:600;color:var(--sub)">/gram</span></div><div class="num" style="color:var(--green-deep);font-size:12.5px;font-weight:600;margin-top:2px">▲ +1.32% (RM 5.48)</div></div>
+            <svg class="spark" viewBox="0 0 104 44" fill="none"><polyline points="2,34 16,30 28,33 40,22 54,26 68,14 82,18 102,6" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="progress" style="margin-top:var(--s3)"><i id="crop-bar" style="width:55%"></i></div>
-          <div class="muted" style="font-size:10.5px;margin-top:6px">Growth progress · est. harvest 18 Jul</div>
         </div>
-        <div class="sec"><h3>Today's Tips</h3></div>
-        <div class="card" id="crop-tips"></div>
+        <div class="qa" style="margin-top:var(--s5)">
+          <div class="q" onclick="goldOpen()"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><span>Buy Gold</span></div>
+          <div class="q" onclick="toast('Sell gold · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></div><span>Sell Gold</span></div>
+          <div class="q" onclick="toast('Convert · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><span>Convert</span></div>
+          <div class="q" onclick="toast('Price alerts · coming soon')"><div class="qi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div><span>Price Alert</span></div>
+        </div>
+        <div class="sec"><h3>Recent Activity</h3><a onclick="toast('History · coming soon')">All ›</a></div>
+        <div class="listcard">
+          <div class="lc-top"><div><b style="font-size:14px">Buy Gold</b><div class="muted num" style="font-size:11px;margin-top:2px">10 May 2025, 10:45 AM</div></div><div style="text-align:right"><div class="num" style="font-weight:700;color:var(--green-deep)">+1.1878 g</div><div class="muted num" style="font-size:11px">RM 500.00</div></div></div>
+        </div>
+        <div class="listcard">
+          <div class="lc-top"><div><b style="font-size:14px">Account Opening</b><div class="muted num" style="font-size:11px;margin-top:2px">10 May 2025, 10:30 AM</div></div><span class="pill green"><span class="dot-b"></span>Completed</span></div>
+        </div>
       </div>
       <nav class="tabbar">
-        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
-        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
-        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
-        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+        <div class="tab" onclick="showScreen('gold-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14l-2 5H7zM7 12l-2 8h14l-2-8"/></svg>My Gold</div>
+        <div class="tab" onclick="showScreen('gold-mygold')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Activity</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
-    <section class="screen" id="wx-alerts">
-      <div class="appbar">
-        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">Alerts & Warnings</div>
+    <!-- ══════ Microfinance Application ══════ -->
+    <section class="screen" id="micro-home">
+      <div class="homehead">
+        <div class="hh-top">
+          <span class="logo" style="color:var(--ink)" onclick="goHome()"><span class="lmk2"><svg viewBox="0 0 24 24"><path d="M4 9 12 4l8 5M5 9v9M9 9v9M15 9v9M19 9v9M3 19h18"/></svg></span><span class="wm2">Demo Bank</span></span>
+        </div>
+        <div class="greet">Good morning,</div>
+        <div class="nm">Aisyah 👋</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="tabs" id="wx-alert-tabs"><div class="t on" onclick="filterAlerts(this,'all')">All</div><div class="t" onclick="filterAlerts(this,'weather')">Weather</div><div class="t" onclick="filterAlerts(this,'market')">Market</div></div>
-        <div class="alert r"><div class="ai" style="background:var(--red-soft);color:var(--red-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 15"/><path d="m12 12-2 4h3l-2 4"/></svg></div><div class="tx"><b>Heavy Rainfall Warning</b><p>Up to 60 mm expected this evening in your area.</p><div class="tm">Today · 3:00–8:00 PM · MET Malaysia</div></div></div>
-        <div class="alert a"><div class="ai" style="background:var(--amber-soft);color:var(--amber-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M8 9a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0z"/><path d="M8 11H4M16 11h4M8 15l-3 2M16 15l3 2M9 7 7 5M15 7l2-2"/></svg></div><div class="tx"><b>Pest Alert · Brown Planthopper</b><p>Outbreak reported in nearby padi fields. Scout early.</p><div class="tm">17 May · Dept. of Agriculture</div></div></div>
-        <div class="alert g"><div class="ai" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7M15 8h5v5"/></svg></div><div class="tx"><b>Padi price up 4%</b><p>Farmgate price RM 1,450 / tonne this week.</p><div class="tm">16 May · Market Update</div></div></div>
-        <div class="alert b"><div class="ai" style="background:oklch(.95 .03 250);color:var(--blue)"><svg class="ic sm" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div class="tx"><b>Subsidy applications open</b><p>Baja Madani fertiliser subsidy now accepting applications.</p><div class="tm">15 May · Government</div></div></div>
+        <div class="hero hero--red">
+          <h2 class="display">Microfinancing</h2>
+          <p>Get financing to grow your business with ease.</p>
+          <div class="cta red" onclick="showScreen('micro-calc')"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Apply Now</div>
+          <svg class="hero-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 52V30l12-9 12 9v22"/><path d="M6 52h44"/><rect x="18" y="38" width="8" height="14"/><path d="M38 30h12v22H38zM42 36h4M42 42h4"/></svg>
+        </div>
+        <div class="sec"><h3>Why Microfinancing?</h3></div>
+        <div class="card">
+          <div class="why"><div class="wi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></div><div class="tx"><b>Support Your Business</b><span>Financing solutions for your growing needs.</span></div></div>
+          <div class="why"><div class="wi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9M3 3v6h6"/></svg></div><div class="tx"><b>Flexible Repayment</b><span>Affordable plans that suit your cash flow.</span></div></div>
+          <div class="why"><div class="wi"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3 8 8 9 5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="tx"><b>Trusted Partner</b><span>Helping communities and businesses grow.</span></div></div>
+        </div>
       </div>
       <nav class="tabbar">
-        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
-        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
-        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
-        <div class="tab" onclick="showScreen('wx-calendar')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab" onclick="showScreen('micro-apps')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Applications</div>
+        <div class="tab" onclick="showScreen('micro-calc')"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>Calculator</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
-    <section class="screen" id="wx-calendar">
+    <section class="screen" id="micro-calc">
       <div class="appbar">
-        <div class="back" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
-        <div class="ttl">Advisory Calendar</div>
+        <div class="back" onclick="showScreen('micro-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Estimate Calculator</div>
       </div>
       <div class="scroll pad pad-b stagger">
-        <div class="cal">
-          <div class="mh"><span class="display" id="wx-cal-label">May 2025</span><div class="nav"><span onclick="wxShift(-1)">‹</span><span onclick="wxShift(1)">›</span></div></div>
-          <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
-          <div class="days" id="wx-cal-days"></div>
+        <div class="tabs"><div class="t on" onclick="calcTab(this,'est')">Estimate</div><div class="t" onclick="calcTab(this,'rep')">Repayment Plan</div></div>
+        <div id="calc-est">
+          <div style="font-size:13px;color:var(--sub)">Your Monthly Income</div>
+          <div class="bigval num" id="mf-inc">RM 6,000</div>
+          <input class="slider" type="range" min="2000" max="20000" step="500" value="6000" oninput="updateMicro()">
+          <div class="ticks"><span>2,000</span><span>10,000</span><span>20,000+</span></div>
+          <div style="font-size:13px;color:var(--sub);margin-top:var(--s3)">Your Monthly Expenses</div>
+          <div class="bigval num" id="mf-exp">RM 2,500</div>
+          <input class="slider" type="range" min="1000" max="10000" step="250" value="2500" oninput="updateMicro()">
+          <div class="ticks"><span>1,000</span><span>5,000</span><span>10,000+</span></div>
+          <div class="estcard"><div class="el">Estimated Financing Amount</div><div class="ev num" id="mf-est">RM 35,000</div><div class="es">Estimated only</div></div>
+          <div class="infonote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>This is an estimate only and is subject to final assessment.</div>
         </div>
-        <div class="card" style="margin-top:var(--s4);display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub)"><span class="dot-b" style="color:var(--green-deep)"></span>绿点 = 当天有农事安排 · 点日期查看</div>
-        <div class="sec"><h3 id="wx-day-title">Tasks · 20 May</h3></div>
-        <div id="wx-day-list"></div>
+        <div id="calc-rep" style="display:none">
+          <div class="card">
+            <div class="kv"><span class="k">Financing Amount</span><span class="v num">RM 35,000</span></div>
+            <div class="kv"><span class="k">Tenure</span><span class="v num">36 months</span></div>
+            <div class="kv"><span class="k">Profit Rate / Margin</span><span class="v num">4.50% p.a.</span></div>
+            <div class="kv"><span class="k">Monthly Payment</span><span class="v num" style="color:var(--red);font-size:16px">RM 1,071</span></div>
+          </div>
+          <div class="infonote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>Indicative repayment. Final terms subject to approval.</div>
+        </div>
+      </div>
+      <div class="bottombar">
+        <button class="btn" onclick="showScreen('micro-review')">Start Application</button>
+        <button class="btn-textlink" onclick="resetMicro()">Reset Calculator</button>
+      </div>
+    </section>
+
+    <section class="screen" id="micro-review">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('micro-calc')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Review Application</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="sec"><h3>Personal Details</h3></div>
+        <div class="card">
+          <div class="kv"><span class="k">Name</span><span class="v">Aisyah binti Ahmad</span></div>
+          <div class="kv"><span class="k">MyKad</span><span class="v num">890101-14-1234</span></div>
+          <div class="kv"><span class="k">Mobile</span><span class="v num">012-345 6789</span></div>
+        </div>
+        <div class="sec"><h3>Business Details</h3></div>
+        <div class="card">
+          <div class="kv"><span class="k">Business Name</span><span class="v">Kedai Runcit Aisyah</span></div>
+          <div class="kv"><span class="k">Type</span><span class="v">Retail / Grocery</span></div>
+          <div class="kv"><span class="k">Started</span><span class="v num">15 Jan 2022</span></div>
+          <div class="kv"><span class="k">Monthly Business Income</span><span class="v num">RM 8,000</span></div>
+        </div>
+        <div class="sec"><h3>Financing Summary</h3></div>
+        <div class="card">
+          <div class="kv"><span class="k">Estimated Amount</span><span class="v num" id="rev-amt">RM 35,000</span></div>
+          <div class="kv"><span class="k">Tenure</span><span class="v num">36 months</span></div>
+          <div class="kv"><span class="k">Profit Rate / Margin</span><span class="v num">4.50% p.a.</span></div>
+          <div class="kv"><span class="k">Est. Monthly Payment</span><span class="v num" style="color:var(--red)">RM 1,071</span></div>
+        </div>
+      </div>
+      <div class="bottombar">
+        <button class="btn" onclick="showScreen('micro-success')">Confirm &amp; Submit</button>
+        <button class="btn-textlink" onclick="showScreen('micro-calc')">Edit Details</button>
+      </div>
+    </section>
+
+    <section class="screen" id="micro-success">
+      <div class="confetti" id="micro-confetti"></div>
+      <div class="success">
+        <div class="circle" style="background:var(--red);box-shadow:0 12px 30px oklch(.55 .205 26/.4)"><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h2 class="display" style="color:var(--red)">Application Submitted!</h2>
+        <p>Your microfinancing application has been received.</p>
+        <div class="refcard">
+          <div class="kv"><span class="k">Application Reference No.</span><span class="v num">MF240510000123</span></div>
+          <div class="kv"><span class="k">Date &amp; Time</span><span class="v num">10 May 2025, 11:30 AM</span></div>
+        </div>
+        <div class="infonote" style="max-width:300px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>We will review your application and get back to you within 1–3 working days.</div>
+      </div>
+      <div class="bottombar">
+        <button class="btn" onclick="showScreen('micro-apps')">View Application Status</button>
+        <button class="btn-textlink" onclick="goHome()">Back to Home</button>
+      </div>
+    </section>
+
+    <section class="screen" id="micro-apps">
+      <div class="appbar">
+        <div class="back" onclick="showScreen('micro-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></div>
+        <div class="ttl">Applications</div>
+      </div>
+      <div class="scroll pad pad-b stagger">
+        <div class="tabs"><div class="t on" onclick="appsTab(this,'act')">Active</div><div class="t" onclick="appsTab(this,'hist')">History</div></div>
+        <div id="apps-act">
+          <div class="listcard"><div class="lc-top"><div class="lc-id num">MF250510000123</div><span class="pill amber"><span class="dot-b"></span>In Review</span></div><div class="muted num" style="font-size:11.5px;margin-top:6px">Submitted 10 May 2025 · RM 35,000</div></div>
+        </div>
+        <div id="apps-hist" style="display:none">
+          <div class="listcard"><div class="lc-top"><div><div class="lc-id num">MF240210000456</div><div class="num" style="font-size:11.5px;color:var(--green-deep);font-weight:600;margin-top:3px">Approved</div></div><div class="num" style="font-weight:700">RM 20,000</div></div><div class="muted num" style="font-size:11px;margin-top:6px">Disbursed on 5 Feb 2025</div></div>
+          <div class="listcard"><div class="lc-top"><div><div class="lc-id num">MF231015000321</div><div class="num" style="font-size:11.5px;color:var(--sub);font-weight:600;margin-top:3px">Completed</div></div><div class="num" style="font-weight:700">RM 15,000</div></div><div class="muted num" style="font-size:11px;margin-top:6px">Disbursed on 18 Oct 2023</div></div>
+          <div class="listcard"><div class="lc-top"><div><div class="lc-id num">MF230301000210</div><div class="num" style="font-size:11.5px;color:var(--red);font-weight:600;margin-top:3px">Rejected</div></div><svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div><div class="muted num" style="font-size:11px;margin-top:6px">Rejected on 10 Mar 2023</div></div>
+          <div class="listcard"><div class="lc-top"><div><div class="lc-id num">MF221205000189</div><div class="num" style="font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px">Cancelled</div></div><svg class="ic sm muted" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div><div class="muted num" style="font-size:11px;margin-top:6px">Cancelled on 12 Dec 2022</div></div>
+        </div>
       </div>
       <nav class="tabbar">
-        <div class="tab" onclick="showScreen('wx-home')"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.6-1.4A4 4 0 0 1 17 18z"/></svg>Home</div>
-        <div class="tab" onclick="showScreen('wx-crop')"><svg class="ic" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16z"/><path d="M11 20c0-5 2-9 6-12"/></svg>Crop</div>
-        <div class="tab" onclick="showScreen('wx-alerts')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></svg>Alerts</div>
-        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Calendar</div>
+        <div class="tab" onclick="showScreen('micro-home')"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</div>
+        <div class="tab on"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Applications</div>
+        <div class="tab" onclick="showScreen('micro-calc')"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>Calculator</div>
+        <div class="tab" onclick="toast('More · coming soon')"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</div>
       </nav>
     </section>
 
@@ -903,18 +1189,24 @@ body{
 
 <script>
 var darkBars={'draw-live':true};
-function setBar(id){document.getElementById('statusbar').style.setProperty('--sb', darkBars[id]?'#fff':'oklch(.245 .013 35)');}
+function setBar(id){document.getElementById('statusbar').style.setProperty('--sb', darkBars[id]?'#fff':'#1B1C1E');}
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
   var el=document.getElementById(id);el.classList.add('active');
   var sc=el.querySelector('.scroll');if(sc)sc.scrollTop=0;
   setBar(id);
+  setMini(id);
   if(id==='draw-live')startLive();
   if(id==='appt-done')burst('appt-confetti');
+  if(id==='gold-success')burst('gold-confetti');
+  if(id==='micro-success')burst('micro-confetti');
 }
-function openApp(id){showScreen(id);}
+function openApp(id){showScreen(id);var el=document.getElementById(id);if(el){el.classList.remove('mini-launch');void el.offsetWidth;el.classList.add('mini-launch');setTimeout(function(){el.classList.remove('mini-launch');},380);}}
 function goHome(){stopLive();showScreen('launcher');}
+function setMini(id){var sp=document.querySelector('.screenpane');sp.classList.toggle('mini',id!=='launcher');var cap=document.getElementById('capsule');if(cap)cap.classList.toggle('dark',!!darkBars[id]);}
+function miniMenu(){toast('Demo Bank · Mini Program');}
 setBar('launcher');
+setMini('launcher');
 var toastT=null;
 function toast(msg){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.querySelector('.screenpane').appendChild(t);}
   t.textContent=msg;t.classList.add('show');if(toastT)clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},1800);}
@@ -932,11 +1224,11 @@ setInterval(function(){
 var chatPool=[
   ['F','oklch(.72 .15 62)','Farmer_123',0,'Good luck everyone! 🌾'],
   ['S','oklch(.6 .135 150)','Siti_Hassan',0,'So excited, all the best!'],
-  ['A','oklch(.55 .205 26)','AgroX_Official',1,'Stay tuned — the draw begins shortly 🎉'],
+  ['A','oklch(.55 .205 26)','DemoBank_Official',1,'Stay tuned — the draw begins shortly 🎉'],
   ['O','oklch(.55 .13 250)','Omar_88',0,'This is amazing 🤩'],
   ['R','oklch(.55 .2 320)','Raj_Kumar',0,'Hope I win this time 🤞'],
   ['N','oklch(.7 .15 50)','Nadia_M',0,'RM 1 million!!! 😱'],
-  ['A','oklch(.55 .205 26)','AgroX_Official',1,'Numbers locked in. Revealing now…']
+  ['A','oklch(.55 .205 26)','DemoBank_Official',1,'Numbers locked in. Revealing now…']
 ];
 var liveTimer=null,liveStep=0;
 function addMsg(m){var w=document.getElementById('chat-msgs');if(!w)return;
@@ -965,7 +1257,7 @@ var MN3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function buildMonth(boxId,y,m,cfg){
   var box=document.getElementById(boxId);if(!box)return;box.innerHTML='';
-  var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  var first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();/* 周一开头(mockup) */
   for(var i=0;i<first;i++){var e=document.createElement('div');e.className='day pad';box.appendChild(e);}
   for(var d=1;d<=days;d++){var el=document.createElement('div');el.className='day';el.textContent=d;
     if(cfg.today&&y===cfg.today.y&&m===cfg.today.m&&d<cfg.today.d)el.classList.add('dis');
@@ -979,7 +1271,9 @@ var apptSvc='Ar-Rahnu Consultation',apptY=2025,apptM=4,apptDay=20,apptTime='10:0
 function renderApptCal(){document.getElementById('cal-label').textContent=MN[apptM]+' '+apptY;
   buildMonth('cal-days',apptY,apptM,{sel:apptDay,today:{y:2025,m:4,d:12},onPick:function(d){apptDay=d;updateApptDate();}});}
 function apptShift(n){apptM+=n;if(apptM<0){apptM=11;apptY--;}if(apptM>11){apptM=0;apptY++;}apptDay=0;renderApptCal();}
-function updateApptDate(){var s=document.getElementById('sum-date');if(s&&apptDay)s.textContent=apptDay+' '+MN[apptM]+' '+apptY+' ('+DN[new Date(apptY,apptM,apptDay).getDay()]+')';}
+function updateApptDate(){if(!apptDay)return;var txt=apptDay+' '+MN[apptM]+' '+apptY+' ('+DN[new Date(apptY,apptM,apptDay).getDay()]+')';
+  var s=document.getElementById('sum-date');if(s)s.textContent=txt;
+  var so=document.getElementById('appt-selout');if(so)so.textContent=txt;}
 function selectSvc(el,name){document.querySelectorAll('#appt-service .choice').forEach(function(x){x.classList.remove('sel');});
   el.classList.add('sel');apptSvc=name;document.getElementById('sum-svc').textContent=name;document.getElementById('done-svc').textContent=name;}
 function selectSlot(el){document.querySelectorAll('#appt-date .slot').forEach(function(x){x.classList.remove('sel');});
@@ -987,51 +1281,41 @@ function selectSlot(el){document.querySelectorAll('#appt-date .slot').forEach(fu
 function bookAppt(){if(apptDay)document.getElementById('done-dt').textContent=apptDay+' '+MN3[apptM]+' '+apptY+' · '+apptTime;updateApptDate();showScreen('appt-done');}
 renderApptCal();
 
-/* 作物建议 */
-var cropDB={
-  padi:{name:'Padi (Rice)',stage:'Vegetative · Day 45',health:'Healthy',bar:55,tips:[['g','Fertilising','Apply nitrogen top-dressing to boost tillering','leaf'],['b','Irrigation','Maintain 3–5 cm standing water','drop'],['a','Pest Watch','Scout for brown planthopper at tiller base','bug']]},
-  jagung:{name:'Jagung (Corn)',stage:'Flowering · Day 60',health:'Healthy',bar:70,tips:[['g','Fertilising','Side-dress potassium for grain fill','leaf'],['b','Irrigation','High water demand at tasseling','drop'],['a','Pest Watch','Check whorls for fall armyworm','bug']]},
-  sayur:{name:'Sayur (Veg)',stage:'Harvest-ready',health:'Harvest soon',bar:92,tips:[['g','Harvest','Pick in the cool early morning','leaf'],['b','Fertilising','Light foliar feed after each pick','drop'],['a','Pest Watch','Aphids on tender new leaves','bug']]},
-  sawit:{name:'Sawit (Oil Palm)',stage:'Mature · producing',health:'Healthy',bar:60,tips:[['g','Fertilising','Apply magnesium (kieserite)','leaf'],['b','Upkeep','Prune dead fronds, keep circle clean','drop'],['a','Monitor','Inspect bunches for rat damage','bug']]}
-};
-var tipIco={leaf:'<path d="M6 21c0-6 4-12 13-13 0 7-4 12-13 13z"/><path d="M6 21c2-4 5-7 9-9"/>',drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',bug:'<path d="M8 9a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0z"/><path d="M8 11H4M16 11h4M8 15l-3 2M16 15l3 2M9 7 7 5M15 7l2-2"/>'};
-function tipCol(c){return c==='g'?['var(--green-soft)','var(--green-deep)']:c==='b'?['oklch(.95 .03 250)','var(--blue)']:['var(--amber-soft)','var(--amber-deep)'];}
-function renderCrop(key){var c=cropDB[key];if(!c)return;
-  document.getElementById('crop-name').textContent=c.name;
-  document.getElementById('crop-stage').textContent=c.stage;
-  document.getElementById('crop-health').innerHTML='<span class="dot-b"></span>'+c.health;
-  document.getElementById('crop-bar').style.width=c.bar+'%';
-  var h='';c.tips.forEach(function(t){var col=tipCol(t[0]);
-    h+='<div class="adv"><div class="ai" style="background:'+col[0]+';color:'+col[1]+'"><svg class="ic sm" viewBox="0 0 24 24">'+(tipIco[t[3]]||'')+'</svg></div><div class="tx"><b>'+t[1]+'</b><span>'+t[2]+'</span></div></div>';});
-  document.getElementById('crop-tips').innerHTML=h;}
-function selectCrop(el,key){document.querySelectorAll('#crop-chips .chip2').forEach(function(x){x.classList.remove('on');});el.classList.add('on');renderCrop(key);}
-renderCrop('padi');
-
-/* 农事日历 */
-var farmEv={14:[['Fertilising','Padi · nitrogen top-dressing','g']],18:[['Irrigation','Padi · top up water level','b']],20:[['Spraying','Pesticide · brown planthopper','a'],['Field check','Block C · tillering','g']],25:[['Pre-harvest','Padi · start field drainage','b']]};
-var wxY=2025,wxM=4,wxSel=20;
-function renderWxCal(){document.getElementById('wx-cal-label').textContent=MN[wxM]+' '+wxY;
-  var marks=(wxY===2025&&wxM===4)?farmEv:{};
-  buildMonth('wx-cal-days',wxY,wxM,{sel:wxSel,marks:marks,onPick:function(d){wxSel=d;renderDay(d);}});}
-function wxShift(n){wxM+=n;if(wxM<0){wxM=11;wxY--;}if(wxM>11){wxM=0;wxY++;}wxSel=0;renderWxCal();renderDay(0);}
-function renderDay(d){var t=document.getElementById('wx-day-title'),l=document.getElementById('wx-day-list');if(!t||!l)return;
-  t.textContent='Tasks · '+(d?d+' '+MN3[wxM]:MN[wxM]+' '+wxY);
-  var ev=(wxY===2025&&wxM===4&&d)?farmEv[d]:null;
-  if(!ev){l.innerHTML='<div class="card" style="text-align:center;color:var(--muted);font-size:12.5px;padding:var(--s5)">No field tasks scheduled</div>';return;}
-  var h='';ev.forEach(function(e){var col=e[2]==='g'?'var(--green-deep)':e[2]==='b'?'var(--blue)':'var(--amber-deep)';
-    h+='<div class="daynote"><div class="dt"><b class="num">'+d+'</b><span>'+MN3[wxM].toUpperCase()+'</span></div><div class="vl"></div><div class="tx"><b>'+e[0]+'</b><span>'+e[1]+'</span></div><span class="dot-b" style="color:'+col+';width:9px;height:9px"></span></div>';});
-  l.innerHTML=h;}
-renderWxCal();renderDay(20);
-
-/* 天气预警筛选(All / Weather / Market) */
-function filterAlerts(el,cat){
-  document.querySelectorAll('#wx-alert-tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
-  var map={weather:['r','a'],market:['g','b']};
-  document.querySelectorAll('#wx-alerts .alert').forEach(function(a){
-    var show=cat==='all'||(map[cat]&&(a.classList.contains(map[cat][0])||a.classList.contains(map[cat][1])));
-    a.style.display=show?'':'none';});
+/* ════ Gold Account ════ */
+var goldCur=1;
+function goldOpen(){goldCur=1;updateGoldSteps();showScreen('gold-open');}
+function updateGoldSteps(){
+  var sds=document.querySelectorAll('#gold-steps .sd'),lns=document.querySelectorAll('#gold-steps .ln');
+  sds.forEach(function(s,i){s.classList.toggle('on',i+1===goldCur);s.classList.toggle('done',i+1<goldCur);});
+  lns.forEach(function(l,i){l.classList.toggle('on',i+1<goldCur);});
+  document.querySelectorAll('#gold-open .gp').forEach(function(pp){pp.style.display=(+pp.getAttribute('data-step')===goldCur)?'':'none';});
+  var nb=document.getElementById('gold-next');if(nb)nb.textContent=goldCur<4?'Next':'Continue to Payment';
+  var sc=document.querySelector('#gold-open .scroll');if(sc)sc.scrollTop=0;
 }
-function goMarket(){showScreen('wx-alerts');var t=document.querySelectorAll('#wx-alert-tabs .t')[2];if(t)filterAlerts(t,'market');}
+function goldStep(){if(goldCur<4){goldCur++;updateGoldSteps();}else{showScreen('gold-pay');}}
+function goldBack(){if(goldCur>1){goldCur--;updateGoldSteps();}else{goHome();}}
+function selectPay(el){document.querySelectorAll('#gold-pay .paysel').forEach(function(x){x.classList.remove('on');});el.classList.add('on');}
+
+/* ════ Microfinance ════ */
+function mfFmt(n){return n.toLocaleString('en-US');}
+function updateMicro(){
+  var sl=document.querySelectorAll('#calc-est .slider');if(sl.length<2)return;
+  var inc=+sl[0].value,exp=+sl[1].value;
+  document.getElementById('mf-inc').textContent='RM '+mfFmt(inc);
+  document.getElementById('mf-exp').textContent='RM '+mfFmt(exp);
+  var disp=Math.max(0,inc-exp);var est=Math.round(disp*10/500)*500;
+  est=Math.min(50000,Math.max(2000,est));
+  document.getElementById('mf-est').textContent='RM '+mfFmt(est);
+  var rev=document.getElementById('rev-amt');if(rev)rev.textContent='RM '+mfFmt(est);
+  sl.forEach(function(x){var pc=(x.value-x.min)/(x.max-x.min)*100;x.style.background='linear-gradient(90deg,var(--red) '+pc+'%,var(--bg-2) '+pc+'%)';});
+}
+function resetMicro(){var sl=document.querySelectorAll('#calc-est .slider');if(sl[0])sl[0].value=6000;if(sl[1])sl[1].value=2500;updateMicro();toast('Calculator reset');}
+function calcTab(el,w){document.querySelectorAll('#micro-calc .tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
+  document.getElementById('calc-est').style.display=w==='est'?'':'none';document.getElementById('calc-rep').style.display=w==='rep'?'':'none';}
+function appsTab(el,w){document.querySelectorAll('#micro-apps .tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
+  document.getElementById('apps-act').style.display=w==='act'?'':'none';document.getElementById('apps-hist').style.display=w==='hist'?'':'none';}
+updateMicro();
+
 /* 抽奖结果:Latest / Past Draws */
 function resTab(el,which){
   document.querySelectorAll('#res-tabs .t').forEach(function(x){x.classList.remove('on');});el.classList.add('on');
